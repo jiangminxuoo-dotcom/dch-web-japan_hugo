@@ -1,0 +1,11 @@
+{
+  "name": "dch-web-japan_hugo",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "hugo server -D",
+    "build": "hugo",
+    "serve": "hugo server"
+  },
+  "devDependencies": {}
+}

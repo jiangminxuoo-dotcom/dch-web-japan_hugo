@@ -1,0 +1,10 @@
+<header class="site-header">
+  <div class="header-inner container">
+    <a class="site-logo" href="/">株式會社大昌貿易行【DCHJ】</a>
+    <nav class="site-nav">
+      {{ range .Site.Menus.main }}
+      <a href="{{ .URL }}" class="nav-link">{{ .Name }}</a>
+      {{ end }}
+    </nav>
+  </div>
+</header>

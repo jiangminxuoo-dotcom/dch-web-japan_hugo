@@ -1,0 +1,59 @@
+{{ define "main" }}
+<section class="hero">
+  <div class="hero-inner container">
+    <div class="hero-copy">
+      <p class="eyebrow">株式會社大昌貿易行【DCHJ】</p>
+      <h1>食品/自動車機械などの輸出入、マーケティングおよび販売業務</h1>
+      <p>日本と世界をつなぐ貿易パートナー。輸入食品、食品輸出、機械輸出の3つの事業を通じ、安心・安全な商品と信頼のサービスを提供します。</p>
+      <div class="button-row">
+        <a class="btn btn-primary" href="/business/">事業案内</a>
+        <a class="btn btn-secondary" href="/contact/">お問い合わせ</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-box">
+        <p class="hero-box-title">Our Services</p>
+        <ul>
+          <li>輸入食品部門</li>
+          <li>食品輸出部門</li>
+          <li>機械輸出部門</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services-section container">
+  <h2>事業案内</h2>
+  <div class="service-grid">
+    <article class="service-card">
+      <h3>輸入食品部門</h3>
+      <p>世界中から安心・安全な食品素材や加工品を輸入。原材料から小売商品まで幅広く扱い、日本のお客様へお届けします。</p>
+    </article>
+    <article class="service-card">
+      <h3>食品輸出部門</h3>
+      <p>マカオ、中国、香港、台湾、シンガポールなどへ日本産食品を輸出。現地市場で高い評価を得る商品を展開しています。</p>
+    </article>
+    <article class="service-card">
+      <h3>機械輸出部門</h3>
+      <p>ホンダ車両や自動車部品、発電機などを正規輸出代理店として取扱い、海外市場への安定供給を支援します。</p>
+    </article>
+  </div>
+</section>
+
+<section class="company-section container">
+  <div class="section-header">
+    <h2>ご挨拶</h2>
+  </div>
+  <p>国境を越えた物流と通信の発達により、アジアは大きな消費市場として急速に成長しています。弊社は日本と世界をつなぐ架け橋として、多彩な商品と信頼のサービスを提供し、皆様の生活をより豊かにすることを目指します。</p>
+</section>
+
+<section class="contact-cta container">
+  <div class="contact-box">
+    <h3>お問い合わせ</h3>
+    <p>食品に関するお問い合わせ：<strong>{{ .Site.Params.phoneFood }}</strong></p>
+    <p>一般的なお問い合わせ：<strong>{{ .Site.Params.phoneGeneral }}</strong></p>
+    <a class="btn btn-primary" href="/contact/">お問い合わせフォームへ</a>
+  </div>
+</section>
+{{ end }}

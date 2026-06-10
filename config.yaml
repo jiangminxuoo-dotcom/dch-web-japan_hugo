@@ -1,0 +1,25 @@
+baseURL: "https://www.dch-japan.com/"
+languageCode: "ja-jp"
+title: "株式會社大昌貿易行【DCHJ】"
+params:
+  description: "食品/自動車機械などの輸出入、マーケティングおよび販売業務"
+  phoneFood: "03-3560-8539"
+  phoneGeneral: "03-3582-0711"
+menu:
+  main:
+    - name: "ホーム"
+      url: "/"
+      weight: 1
+    - name: "会社案内"
+      url: "/company/"
+      weight: 2
+    - name: "事業案内"
+      url: "/business/"
+      weight: 3
+    - name: "お問い合わせ"
+      url: "/contact/"
+      weight: 4
+markup:
+  goldmark:
+    renderer:
+      unsafe: true

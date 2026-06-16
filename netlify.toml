@@ -1,0 +1,15 @@
+[build]
+  command = "hugo"
+  publish = "public"
+  base = "/"
+
+[build.environment]
+  HUGO_VERSION = "0.154.5"
+
+[context.production.environment]
+  HUGO_ENV = "production"
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/"
+  status = 200

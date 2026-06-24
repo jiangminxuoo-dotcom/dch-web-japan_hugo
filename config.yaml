@@ -7,18 +7,45 @@ params:
   phoneGeneral: "03-3582-0711"
 menu:
   main:
-    - name: "ホーム"
-      url: "/"
-      weight: 1
     - name: "会社案内"
       url: "/company/"
       weight: 2
+      params:
+        en: "COMPANY"
+    - name: "会社概要"
+      url: "/company/#profile"
+      weight: 1
+      parent: "会社案内"
+    - name: "沿革"
+      url: "/company/#history"
+      weight: 2
+      parent: "会社案内"
     - name: "事業案内"
       url: "/business/"
       weight: 3
+      params:
+        en: "BUSINESS"
+    - name: "輸入食品部門"
+      url: "/business/#imported-food"
+      weight: 1
+      parent: "事業案内"
+    - name: "食品輸出部門"
+      url: "/business/#food-export"
+      weight: 2
+      parent: "事業案内"
+    - name: "機械輸出部門"
+      url: "/business/#machinery-export"
+      weight: 3
+      parent: "事業案内"
     - name: "お問い合わせ"
       url: "/contact/"
       weight: 4
+      params:
+        en: "CONTACT"
+    - name: "お問い合わせ"
+      url: "/contact/"
+      weight: 1
+      parent: "お問い合わせ"
 markup:
   goldmark:
     renderer:

@@ -1,59 +1,131 @@
 {{ define "main" }}
-<section class="hero">
-  <div class="hero-inner container">
-    <div class="hero-copy">
-      <p class="eyebrow">株式會社大昌貿易行【DCHJ】</p>
-      <h1>食品/自動車機械などの輸出入、マーケティングおよび販売業務</h1>
-      <p>日本と世界をつなぐ貿易パートナー。輸入食品、食品輸出、機械輸出の3つの事業を通じ、安心・安全な商品と信頼のサービスを提供します。</p>
-      <div class="button-row">
-        <a class="btn btn-primary" href="/business/">事業案内</a>
-        <a class="btn btn-secondary" href="/contact/">お問い合わせ</a>
+<section class="hero-slider swiper">
+  <div class="swiper-wrapper">
+
+    <!-- Slide 1: 輸入食品部門 -->
+    <div class="swiper-slide">
+      <div class="slide-bg" style="background-image: url('/imags/slider-plane-2.jpg');"></div>
+      <div class="slide-content">
+        <div class="slide-content-inner text-center">
+          <h2>株式會社大昌貿易行</h2>
+          <p class="slide-subtitle">【DCH JAPAN】</p>
+          <p class="slide-desc">Since 1951</p>
+          <p class="slide-desc">・Vitality and Professionalism<br>・A member of the DCH Group</p>
+          <a class="btn btn-primary" href="/company/">会社案内</a>
+
+        </div>
       </div>
     </div>
-    <div class="hero-image">
-      <div class="hero-box">
-        <p class="hero-box-title">Our Services</p>
-        <ul>
-          <li>輸入食品部門</li>
-          <li>食品輸出部門</li>
-          <li>機械輸出部門</li>
-        </ul>
+
+    <!-- Slide 2: 株式會社大昌貿易行 -->
+    <div class="swiper-slide">
+      <div class="slide-bg slide-bg-cropped" style="background-image: url('/imags/slider-ferm.jpg');"></div>
+      <div class="slide-content">
+        <div class="slide-content-inner text-left">
+          <h2>輸入食品部門</h2>
+          <p class="slide-subtitle">Imported Food Section</p>
+          <p class="slide-desc"><strong>主要取扱品目：</strong></p>
+          <p class="slide-desc">雑豆、大豆、落花生、ドライフルーツ、ナッツ、缶詰、オリーブオイル…</p>
+          <a class="btn btn-outline-light" href="/business/">事業案内</a>
+        </div>
       </div>
+    </div>
+
+    <!-- Slide 3: 食品輸出部門 -->
+    <div class="swiper-slide">
+      <div class="slide-bg slide-bg-cropped" style="background-image: url('/imags/slider-mer.jpg');"></div>
+      <div class="slide-content">
+        <div class="slide-content-inner text-right">
+          <h2>食品輸出部門</h2>
+          <p class="slide-subtitle">Food Export Section</p>
+          <p class="slide-desc"><strong>主要取扱品目：</strong></p>
+          <p class="slide-desc">桜たまご、ジュース、冷凍水産、青果物、加工品、家禽類　など</p>
+          <a class="btn btn-outline-light" href="/business/">事業案内</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 4: 機械輸出部門 -->
+    <div class="swiper-slide">
+      <div class="slide-bg slide-bg-cropped" style="background-image: url('/imags/hong-kong-1920x1280.jpg');"></div>
+      <div class="slide-content">
+        <div class="slide-content-inner text-left">
+          <h2>機械輸出部門</h2>
+          <p class="slide-subtitle">Motor & Machinery Export</p>
+          <p class="slide-desc"><strong>主要取扱品目：</strong></p>
+          <p class="slide-desc">乗用車、商用車、自動車部品・油脂、発電機　など</p>
+          <a class="btn btn-primary" href="/business/">事業案内</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+  <div class="swiper-pagination"></div>
+</section>
+
+<section class="news-section">
+  <div class="news-inner container">
+    <div class="news-header">
+      <div class="news-title-wrap">
+        <h2 class="news-title">お知らせ</h2>
+        <span class="news-subtitle">NEWS</span>
+      </div>
+    </div>
+    <div class="news-content">
+      <ul class="news-list">
+        <li>新たに大阪サテライトオフィスを開設しました。 <span class="news-date">[2026年3月2日]</span></li>
+        <li>2025年度年間売上は103億5千万円でした。 <span class="news-date">[2026年1月27日]</span></li>
+      </ul>
     </div>
   </div>
 </section>
 
-<section class="services-section container">
-  <h2>事業案内</h2>
-  <div class="service-grid">
-    <article class="service-card">
+<section class="business-image-grid">
+  <div class="business-image-box" style="background-image: url('/imags/importedfood.jpg');">
+    <div class="business-image-overlay">
       <h3>輸入食品部門</h3>
-      <p>世界中から安心・安全な食品素材や加工品を輸入。原材料から小売商品まで幅広く扱い、日本のお客様へお届けします。</p>
-    </article>
-    <article class="service-card">
+      <p>Imported Food Section</p>
+    </div>
+  </div>
+  <div class="business-image-box" style="background-image: url('/imags/exportedfood.jpg');">
+    <div class="business-image-overlay">
       <h3>食品輸出部門</h3>
-      <p>マカオ、中国、香港、台湾、シンガポールなどへ日本産食品を輸出。現地市場で高い評価を得る商品を展開しています。</p>
-    </article>
-    <article class="service-card">
+      <p>Food Export Section</p>
+    </div>
+  </div>
+  <div class="business-image-box" style="background-image: url('/imags/exportedmotor.jpg');">
+    <div class="business-image-overlay">
       <h3>機械輸出部門</h3>
-      <p>ホンダ車両や自動車部品、発電機などを正規輸出代理店として取扱い、海外市場への安定供給を支援します。</p>
-    </article>
+      <p>Motor & Machinery Export Section</p>
+    </div>
   </div>
 </section>
 
-<section class="company-section container">
-  <div class="section-header">
-    <h2>ご挨拶</h2>
+<section class="greeting-section">
+  <div class="greeting-inner">
+    <span class="greeting-subtitle-en">Greeting英語</span>
+    <img src="/imags/dch-icon.png" alt="DCH Icon" class="greeting-icon">
+    <h2 class="greeting-title">ご挨拶</h2>
+    <p class="greeting-text">
+      21世紀に入って、国境を越えた物流や通信の発達に伴い、アジアが供給基地としての役割と共に消費市場として注目を浴びています。そのアジアの中にあって有数の技術国である日本を始めとして、13億8千万人の国民を擁し膨大な購買力を持つ中国、IT分野からさらに広い各分野へ生産基地としての役割を担う東南アジア諸国。この大きな経済圏に株式會社大昌貿易行は大昌行グル－プのネットワ－クを駆使して優れた商品を世界から日本の人々へ、日本から世界の人々へ紹介し、皆様の生活をより豊かに、より便利になるよう努力していきます。<br>
+      そして、国際的な視野を持つ人材を育て、限りある地球の資源を皆様の幸せのために役立つことのできる企業を目指しております。
+    </p>
   </div>
-  <p>国境を越えた物流と通信の発達により、アジアは大きな消費市場として急速に成長しています。弊社は日本と世界をつなぐ架け橋として、多彩な商品と信頼のサービスを提供し、皆様の生活をより豊かにすることを目指します。</p>
 </section>
 
-<section class="contact-cta container">
-  <div class="contact-box">
-    <h3>お問い合わせ</h3>
-    <p>食品に関するお問い合わせ：<strong>{{ .Site.Params.phoneFood }}</strong></p>
-    <p>一般的なお問い合わせ：<strong>{{ .Site.Params.phoneGeneral }}</strong></p>
-    <a class="btn btn-primary" href="/contact/">お問い合わせフォームへ</a>
+<section class="group-section">
+  <div class="greeting-inner">
+    <span class="greeting-subtitle-en">group</span>
+    <img src="/imags/dch-icon.png" alt="DCH Icon" class="greeting-icon">
+    <h2 class="greeting-title">大昌貿易行グループ</h2>
+    <div class="group-logos">
+      <div class="group-icon">
+        <img src="/imags/dchh-logo.png" alt="DCH Icon" class="group-img">
+      </div>
+      <div class="group-icon">
+        <img src="/imags/grkpd-logo.png" alt="DCH Icon" class="group-img">
+      </div>
+    </div>
   </div>
 </section>
 {{ end }}

@@ -1,10 +1,98 @@
+<div class="top-bar">
+  <div class="container top-bar-inner">
+    <span class="top-bar-desc">食品/自動車機械などの輸出入、マーケティングおよび販売業務</span>
+    <span class="top-bar-links">
+      <a href="/en/">English</a>
+      <a href="/sitemap/">Sitemap</a>
+    </span>
+  </div>
+</div>
 <header class="site-header">
   <div class="header-inner container">
-    <a class="site-logo" href="/">株式會社大昌貿易行【DCHJ】</a>
+    <a class="site-logo" href="/">
+      <img src="/imags/dch-logo.png" alt="株式会社大昌貿易行 DAH CHONG HONG(JAPAN)LTD." />
+    </a>
     <nav class="site-nav">
       {{ range .Site.Menus.main }}
-      <a href="{{ .URL }}" class="nav-link">{{ .Name }}</a>
+      {{ if not .Parent }}
+      <div class="nav-item{{ if .HasChildren }} has-dropdown{{ end }}">
+        <a href="{{ .URL }}" class="nav-link">
+          <span class="nav-ja">{{ .Name }}</span>
+          {{ with .Params.en }}<span class="nav-en">{{ . }}</span>{{ end }}
+        </a>
+        {{ if .HasChildren }}
+        <ul class="dropdown">
+          {{ range .Children }}
+          <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+          {{ end }}
+        </ul>
+        {{ end }}
+      </div>
+      {{ end }}
       {{ end }}
     </nav>
   </div>
 </header>
+
+<script>
+(function () {
+  var isCompanyPage = /^\/company\/?$/.test(location.pathname);
+  var isBusinessPage = /^\/business\/?$/.test(location.pathname);
+  var headerHeight = 0;
+
+  function getHeaderHeight() {
+    var header = document.querySelector('.site-header');
+    return header ? header.offsetHeight : 75;
+  }
+
+  function scrollToHash(hash) {
+    if (!hash) return false;
+    var target = document.querySelector(hash);
+    if (!target) return false;
+    headerHeight = getHeaderHeight();
+    var top = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+    return true;
+  }
+
+  if (isCompanyPage) {
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href^="/company/#"]');
+      if (link) {
+        e.preventDefault();
+        var hash = link.hash;
+        history.pushState(null, '', hash);
+        scrollToHash(hash);
+      }
+    });
+
+    window.addEventListener('load', function () {
+      if (location.hash) {
+        setTimeout(function () {
+          scrollToHash(location.hash);
+        }, 0);
+      }
+    });
+  }
+
+  if (isBusinessPage) {
+    document.addEventListener('click', function (e) {
+      var link = e.target.closest('a[href^="/business/#"]');
+      if (link) {
+        e.preventDefault();
+        var hash = link.hash;
+        history.pushState(null, '', hash);
+        scrollToHash(hash);
+      }
+    });
+
+    window.addEventListener('load', function () {
+      if (location.hash) {
+        setTimeout(function () {
+          scrollToHash(location.hash);
+        }, 0);
+      }
+    });
+  }
+})();
+</script>

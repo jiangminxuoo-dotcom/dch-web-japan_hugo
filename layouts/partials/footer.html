@@ -1,11 +1,121 @@
 <footer class="site-footer">
-  <div class="container footer-inner">
-    <div class="footer-menu">
-      <a href="/">ホーム</a>
-      <a href="/company/">会社案内</a>
-      <a href="/business/">事業案内</a>
-      <a href="/contact/">お問い合わせ</a>
+  <!-- 主内容板块 -->
+  <div class="footer-main">
+    <div class="container footer-main-inner">
+      <!-- 左侧：菜单导航 + 电话 -->
+      <div class="footer-left">
+        <ul class="footer-menu-list">
+          <li class="footer-menu-li"><a href="/" class="footer-menu-item">ホーム</a></li>
+          <li class="footer-menu-li">
+            <a href="/company/" class="footer-menu-item">会社案内</a>
+            <ul class="footer-submenu">
+              <li class="footer-submenu-li"><a href="/company/about/" class="footer-submenu-item">会社概要</a></li>
+              <li class="footer-submenu-li"><a href="/company/history/" class="footer-submenu-item">沿革</a></li>
+            </ul>
+          </li>
+          <li class="footer-menu-li">
+            <a href="/business/" class="footer-menu-item">事業案内</a>
+            <ul class="footer-submenu">
+              <li class="footer-submenu-li"><a href="/business/imported-food/" class="footer-submenu-item">輸入食品部門</a></li>
+              <li class="footer-submenu-li"><a href="/business/exported-food/" class="footer-submenu-item">食品輸出部門</a></li>
+              <li class="footer-submenu-li"><a href="/business/exported-motor/" class="footer-submenu-item">機械輸出部門</a></li>
+            </ul>
+          </li>
+          <li class="footer-menu-li"><a href="/contact/" class="footer-menu-item">お問い合わせ</a></li>
+          <li class="footer-menu-li"><a href="/sitemap/" class="footer-menu-item">サイトマップ</a></li>
+          <li class="footer-menu-li"><a href="/en/" class="footer-menu-item">ENGLISH</a></li>
+        </ul>
+
+        <div class="footer-tel-section">
+          <p class="tel-label">食品に関するお問い合わせ：</p>
+          <a class="btn-tel" href="tel:0335608539">
+            <svg class="tel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span class="tel-number">03-3560-8539</span>
+          </a>
+
+          <p class="tel-label">一般的なお問い合わせ：</p>
+          <a class="btn-tel" href="tel:0335820711">
+            <svg class="tel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+            </svg>
+            <span class="tel-number">03-3582-0711</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- 右侧：公司信息 + 地图 -->
+      <div class="footer-right">
+        <h3 class="footer-company-name">
+          株式会社大昌貿易行
+          <span class="footer-company-kana">（タイショウボウエキコウ）</span>
+        </h3>
+
+        <!-- 东京本部 -->
+        <div class="office-section">
+          <h4 class="office-title">東京本部</h4>
+          <div class="office-content">
+            <div class="office-info">
+              <div class="office-address">
+                <p>〒106-0032</p>
+                <p>東京都港区六本木5-18-2</p>
+                <p>大昌第２ビル</p>
+              </div>
+              <div class="office-address">
+                <p>FAX 03-3560-8521</p>
+              </div>
+              <p><span class="access-label">アクセス</span> 日比谷線・都営大江戸線『六本木駅』3番出口：徒歩8分 南北線『六本木１丁目駅』2番出口：徒歩8分
+                都営大江戸線・南北線『麻布十番駅』7番出口：徒歩9分</p>
+            </div>
+            <div class="office-map">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.6405801711844!2d139.73470307578683!3d35.66122597259377!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188b9bf9d350d5%3A0xe73d4f51ee27d948!2z44ix5aSn5piM6LK_5piT6KGM!5e0!3m2!1sja!2sjp!4v1773811716177!5m2!1sja!2sjp"
+                width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <!-- 大阪办公室 -->
+        <div class="office-section">
+          <h4 class="office-title">大阪サテライトオフィス</h4>
+          <div class="office-content">
+            <div class="office-info">
+              <div class="office-address">
+                <p>〒541-0053</p>
+                <p>大阪府大阪市中央区本町4-2-12</p>
+                <p>野村不動産御堂筋本町ビル9F billage OSAKA</p>
+              </div>
+              <p><span class="access-label">アクセス</span> 大阪メトロ御堂筋線・中央線・四つ橋線「本町」駅8番出口 徒歩1分</p>
+            </div>
+            <div class="office-map">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3280.8655923307665!2d135.4975994757437!3d34.683341572925855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6000e71d8c225e97%3A0xf756c2790b91d655!2z44CSNTQxLTAwNTMg5aSn6Ziq5bqc5aSn6Ziq5biC5Lit5aSu5Yy65pys55S677yU5LiB55uu77yS4oiS77yR77yS!5e0!3m2!1sja!2sjp!4v1773728709351!5m2!1sja!2sjp"
+                width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-    <p>© {{ now.Format "2006" }} 株式會社大昌貿易行【DCHJ】. All rights reserved.</p>
+  </div>
+
+  <!-- 返回顶部按钮 -->
+  <a href="#" class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" aria-label="トップへ戻る">
+    <svg class="back-to-top-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </a>
+
+  <!-- 底部版权板块 -->
+  <div class="site-footer-bottom">
+    <div class="site-info">
+      &copy; 2026 株式會社大昌貿易行【DCHJ】. All rights reserved.
+    </div>
   </div>
 </footer>

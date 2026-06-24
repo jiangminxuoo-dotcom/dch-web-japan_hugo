@@ -5,7 +5,10 @@
   "scripts": {
     "dev": "hugo server -D",
     "build": "hugo",
-    "serve": "hugo server"
+    "serve": "hugo server",
+    "cms": "npx decap-server"
   },
-  "devDependencies": {}
+  "devDependencies": {
+    "decap-server": "^3.9.1"
+  }
 }

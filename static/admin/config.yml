@@ -1,33 +1,23 @@
 backend:
   name: git-gateway
   branch: main
-media_folder: "static/images/uploads"
-public_folder: "/images/uploads"
+  local_backend: true
+
+media_folder: "static/uploads"
+public_folder: "/uploads"
+
+publish_mode: editorial_workflow
+
 collections:
   - name: "pages"
-    label: "ページ"
+    label: "Pages"
     folder: "content"
     create: true
     slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
     fields:
-      - { label: "タイトル", name: "title", widget: "string" }
-      - { label: "説明", name: "description", widget: "string" }
-      - { label: "本文", name: "body", widget: "markdown" }
-  - name: "business"
-    label: "事業案内"
-    folder: "content/business"
-    create: false
-    slug: "{{slug}}"
-    fields:
-      - { label: "タイトル", name: "title", widget: "string" }
-      - { label: "説明", name: "description", widget: "string" }
-      - { label: "本文", name: "body", widget: "markdown" }
-  - name: "company"
-    label: "会社案内"
-    folder: "content/company"
-    create: false
-    slug: "{{slug}}"
-    fields:
-      - { label: "タイトル", name: "title", widget: "string" }
-      - { label: "説明", name: "description", widget: "string" }
-      - { label: "本文", name: "body", widget: "markdown" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Date", name: "date", widget: "datetime" }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false }
+      - { label: "Body", name: "body", widget: "markdown" }

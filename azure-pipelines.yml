@@ -1,0 +1,26 @@
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+# 添加这行，引用你的变量组
+variables:
+- group: your-variable-group-name  # 替换为你的变量组实际名称
+
+steps:
+- checkout: self
+  persistCredentials: true
+
+- script: |
+    git config --global user.email "jiangminxuoo@gmail.com"
+    git config --global user.name "jiangminxu"
+    
+    # 添加 GitHub 远程仓库（使用 token 认证）
+    git remote add github https://$(GITHUB_TOKEN)@github.com/jiangminxuoo-dotcom/dch-web-japan_hugo.git
+    
+    # 推送当前分支到 GitHub
+    git push github HEAD:$(Build.SourceBranchName) --force
+  displayName: 'Mirror to GitHub'

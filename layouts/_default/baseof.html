@@ -5,11 +5,61 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{{ if eq .Title .Site.Title }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
     <meta name="description" content="{{ with .Params.description }}{{ . }}{{ else }}{{ .Site.Params.description }}{{ end }}" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
   </head>
   <body>
     {{ partial "header.html" . }}
-    <main class="site-main">{{ block "main" . }}{{ end }}</main>
+    <main class="site-main" style="margin-top:0;">{{ block "main" . }}{{ end }}</main>
     {{ partial "footer.html" . }}
+
+    <script>
+      (function() {
+        var header = document.querySelector('.site-header');
+        if (!header) return;
+
+        var topBar = document.querySelector('.top-bar');
+        var offset = 0;
+
+        function onScroll() {
+          var scrollY = window.scrollY || window.pageYOffset;
+          if (scrollY > 10) {
+            header.classList.add('fixed');
+          } else {
+            header.classList.remove('fixed');
+          }
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+      })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        if (document.querySelector('.hero-slider')) {
+          new Swiper('.hero-slider', {
+            loop: true,
+            autoplay: {
+              delay: 2000,
+              disableOnInteraction: false,
+            },
+            pagination: {
+              el: '.swiper-pagination',
+              clickable: true,
+            },
+            navigation: false,
+            effect: 'fade',
+            fadeEffect: {
+              crossFade: true
+            },
+            speed: 800
+          });
+        }
+      });
+    </script>
   </body>
 </html>

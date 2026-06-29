@@ -1,17 +1,42 @@
+{{ $isEnglish := eq .Site.Language.Lang "en" }}
+{{ $home := .Site.Home }}
+{{ $navPaths := slice "/company" "/business" "/contact" }}
+
 <footer class="site-footer">
   <div class="footer-main">
     <div class="container footer-main-inner">
       <div class="footer-left">
         <ul class="footer-menu-list">
-          {{ $home := .Site.Home }}
+          {{ if not $isEnglish }}
           <li class="footer-menu-li"><a href="{{ $home.RelPermalink }}" class="footer-menu-item">{{ $home.Params.menu.footer.name | default "ホーム" }}</a></li>
+          {{ end }}
 
-          {{ range where .Site.Sections "Section" "in" (slice "company" "business" "contact") }}
+          {{ range $navPaths }}
+          {{ with $.Site.GetPage . }}
           {{ $sectionPage := . }}
           {{ $footerMenu := $sectionPage.Params.menu.footer }}
           <li class="footer-menu-li">
             <a href="{{ $sectionPage.RelPermalink }}" class="footer-menu-item">{{ $footerMenu.name | default $sectionPage.Title }}</a>
-            {{ $navSections := where $sectionPage.Params.sections "nav_title" "!=" nil }}
+            {{ $navSections := slice }}
+            {{ range $section := ($sectionPage.Params.sections | default (slice)) }}
+              {{ if $section.nav_title }}
+                {{ if eq $.Site.Language.Lang "en" }}
+                  {{ if eq $sectionPage.Section "company" }}
+                    {{ if in (slice "section-profile" "section-history") $section.id }}
+                      {{ $navSections = $navSections | append $section }}
+                    {{ end }}
+                  {{ else if eq $sectionPage.Section "business" }}
+                    {{ if in (slice "importedfood" "exportedfood" "exportedmotor") $section.id }}
+                      {{ $navSections = $navSections | append $section }}
+                    {{ end }}
+                  {{ else }}
+                    {{ $navSections = $navSections | append $section }}
+                  {{ end }}
+                {{ else }}
+                  {{ $navSections = $navSections | append $section }}
+                {{ end }}
+              {{ end }}
+            {{ end }}
             {{ if gt (len $navSections) 0 }}
             <ul class="footer-submenu">
               {{ range $navSections }}
@@ -21,13 +46,16 @@
             {{ end }}
           </li>
           {{ end }}
+          {{ end }}
 
-          <li class="footer-menu-li"><a href="/sitemap/" class="footer-menu-item">サイトマップ</a></li>
+          <li class="footer-menu-li"><a href="{{ if $isEnglish }}/en/sitemap/{{ else }}/sitemap/{{ end }}" class="footer-menu-item">{{ cond $isEnglish "Sitemap" "サイトマップ" }}</a></li>
+          {{ if not $isEnglish }}
           <li class="footer-menu-li"><a href="/en/" class="footer-menu-item">ENGLISH</a></li>
+          {{ end }}
         </ul>
 
         <div class="footer-tel-section">
-          <p class="tel-label">食品に関するお問い合わせ：</p>
+          <p class="tel-label">{{ cond $isEnglish "Food related enquiries:" "食品に関するお問い合わせ：" }}</p>
           <a class="btn-tel" href="tel:0335608539">
             <svg class="tel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
@@ -37,7 +65,7 @@
             <span class="tel-number">03-3560-8539</span>
           </a>
 
-          <p class="tel-label">一般的なお問い合わせ：</p>
+          <p class="tel-label">{{ cond $isEnglish "General enquiries:" "一般的なお問い合わせ：" }}</p>
           <a class="btn-tel" href="tel:0335820711">
             <svg class="tel-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
               stroke-linecap="round" stroke-linejoin="round">
@@ -50,6 +78,55 @@
       </div>
 
       <div class="footer-right">
+        {{ if $isEnglish }}
+        <h3 class="footer-company-name">
+          Dah Chong Hong (Japan) Ltd.
+        </h3>
+
+        <div class="office-section">
+          <h4 class="office-title">Tokyo Head Office</h4>
+          <div class="office-content">
+            <div class="office-info">
+              <div class="office-address">
+                <p>Dah Chong No.2 Bldg.</p>
+                <p>Roppongi 5-18-2, Minato-ku, Tokyo</p>
+                <p>106-0032</p>
+              </div>
+              <div class="office-address">
+                <p>FAX 03-3560-8521</p>
+              </div>
+              <p><span class="access-label">Access</span> Tokyo Metro HIBIYA line “Roppongi Sta.(H04)” or Toei Subway OEDO line “Roppongi Sta.(E23)” No.3 Exit: 8-min. walk. Tokyo Metro NAMBOKU line “Roppongi-itchome (N05)” No.2 Exit: 8-min. walk. Toei Subway OEDO line “Azabu-juban Sta.(E22)” or Tokyo Metro NAMBOKU line “Azabu-juban Sta.(N04)” No.7 Exit: 9-min. walk.</p>
+            </div>
+            <div class="office-map">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.6405801711844!2d139.73470307578683!3d35.66122597259377!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188b9bf9d350d5%3A0xe73d4f51ee27d948!2z44ix5aSn5piM6LK_5piT6KGM!5e0!3m2!1sja!2sjp!4v1773811716177!5m2!1sja!2sjp"
+                width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+
+        <div class="office-section">
+          <h4 class="office-title">Osaka Satellite Office</h4>
+          <div class="office-content">
+            <div class="office-info">
+              <div class="office-address">
+                <p>billage OSAKA</p>
+                <p>Nomura Real Estate Midosuji Honmachi Building 9F</p>
+                <p>Honmachi 4-2-12, Chuo-ku, Osaka</p>
+                <p>541-0053</p>
+              </div>
+              <p><span class="access-label">Access</span> Osaka Metro MIDOSUJI line "Hommachi Sta. (M18)" or Osaka Metro CHUO line "Hommachi Sta. (C16)" or Osaka Metro YOTSUBASHI line "Hommachi Sta. (Y13)" No. 8 Exit: 1-min. walk.</p>
+            </div>
+            <div class="office-map">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3280.8655923307665!2d135.4975994757437!3d34.683341572925855!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6000e71d8c225e97%3A0xf756c2790b91d655!2z44CSNTQxLTAwNTMg5aSn6Ziq5bqc5aSn6Ziq5biC5Lit5aSu5Yy65pys55S677yU5LiB55uu77yS4oiS77yR77yS!5e0!3m2!1sja!2sjp!4v1773728709351!5m2!1sja!2sjp"
+                width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+          </div>
+        </div>
+        {{ else }}
         <h3 class="footer-company-name">
           株式会社大昌貿易行
           <span class="footer-company-kana">（タイショウボウエキコウ）</span>
@@ -67,8 +144,7 @@
               <div class="office-address">
                 <p>FAX 03-3560-8521</p>
               </div>
-              <p><span class="access-label">アクセス</span> 日比谷線・都営大江戸線『六本木駅』3番出口：徒歩8分 南北線『六本木１丁目駅』2番出口：徒歩8分
-                都営大江戸線・南北線『麻布十番駅』7番出口：徒歩9分</p>
+              <p><span class="access-label">アクセス</span> 日比谷線・都営大江戸線『六本木駅』3番出口：徒歩8分 南北線『六本木１丁目駅』2番出口：徒歩8分 都営大江戸線・南北線『麻布十番駅』7番出口：徒歩9分</p>
             </div>
             <div class="office-map">
               <iframe
@@ -98,6 +174,7 @@
             </div>
           </div>
         </div>
+        {{ end }}
       </div>
     </div>
   </div>

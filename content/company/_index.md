@@ -1,6 +1,6 @@
 ---
 title: "会社案内"
-description: "大昌貿易行の企業理念、挨拶、グループについて。"
+description: "大昌貿易行の企業情報、会社概要、沿革。"
 draft: false
 menu:
   main:
@@ -15,24 +15,6 @@ hero:
   title: "会社案内"
   background_image: "/imags/tokyo-1920.jpg"
 sections:
-  - type: "simple_content"
-    variant: "greeting"
-    id: "greeting"
-    nav_title: "ご挨拶"
-    eyebrow: "Greeting英語"
-    icon: "/imags/dch-icon.png"
-    title: "ご挨拶"
-    body: "21世紀に入って、国境を越えた物流や通信の発達に伴い、アジアが供給基地としての役割と共に消費市場として注目を浴びています。そのアジアの中にあって有数の技術国である日本を始めとして、13億8千万人の国民を擁し膨大な購買力を持つ中国、IT分野からさらに広い各分野へ生産基地としての役割を担う東南アジア諸国。この大きな経済圏に株式會社大昌貿易行は大昌行グル－プのネットワ－クを駆使して優れた商品を世界から日本の人々へ、日本から世界の人々へ紹介し、皆様の生活をより豊かに、より便利になるよう努力していきます。\nそして、国際的な視野を持つ人材を育て、限りある地球の資源を皆様の幸せのために役立つことのできる企業を目指しております。"
-  - type: "logo_group"
-    variant: "group"
-    eyebrow: "group"
-    icon: "/imags/dch-icon.png"
-    title: "大昌貿易行グループ"
-    logos:
-      - image: "/imags/dchh-logo.png"
-        alt: "DCH Holdings"
-      - image: "/imags/grkpd-logo.png"
-        alt: "Group Logo"
   - type: "profile_table"
     variant: "company-profile"
     id: "profile"
@@ -78,7 +60,7 @@ sections:
       - year: "2007年7月"
         text: "株式會社大昌貿易行を傘下にした持株会社、日本大昌行集団株式会社を設立。"
       - year: "2007年10月"
-        text: "DCH (JAPAN) GROUPの親会社 大昌行集団有限公司 (DAH CHONG HONG HOLDINGS LTD.) が香港証券取引所に上場 。"
+        text: "DCH (JAPAN) GROUPの親会社 大昌行集団有限公司 (DAH CHONG HONG HOLDINGS LTD.) が香港証券取引所に上場。"
       - year: "2008年1月"
         text: "株式會社大昌貿易行の不動産部門を分割して、合力不動産開発株式会社を設立。"
       - year: "2018年1月"
@@ -87,14 +69,6 @@ sections:
         text: "西日本エリアの業務拡大と顧客サポートの強化を目的に、大阪サテライトオフィス（大阪市中央区）を開設。"
 ---
 
-## ご挨拶
+## 会社案内
 
-21世紀に入り、国境を越えた物流や通信の発達に伴い、アジアは世界の経済圏として急速に拡大しています。弊社はこの成長市場において、日本と世界をつなぐ商社として、優れた商品と信頼のサービスを提供します。
-
-## 企業理念
-
-お客様の生活をより豊かで便利にするために、安心・安全な商品を世界から日本へ、日本から世界へ届けることを使命としています。
-
-## グループ
-
-大昌貿易行グループは幅広いネットワークを持ち、各地の取引先と連携しながら、食品・機械の輸入輸出事業を支えています。
+株式會社大昌貿易行の会社概要と沿革。

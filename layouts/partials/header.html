@@ -1,27 +1,36 @@
+{{ $isEnglish := eq .Site.Language.Lang "en" }}
+{{ $switchLangLabel := cond $isEnglish "日本語" "English" }}
+{{ $translation := .AllTranslations }}
+{{ $switchLangURL := "/" }}
+{{ with index (where $translation "Language.Lang" (cond $isEnglish "ja" "en")) 0 }}
+  {{ $switchLangURL = .RelPermalink }}
+{{ else }}
+  {{ if $isEnglish }}
+    {{ $switchLangURL = replace .RelPermalink "/en/" "/" }}
+  {{ else }}
+    {{ $switchLangURL = printf "/en%s" .RelPermalink }}
+  {{ end }}
+{{ end }}
+{{ if eq $switchLangURL "/en//" }}{{ $switchLangURL = "/en/" }}{{ end }}
+
 <div class="top-bar">
   <div class="container top-bar-inner">
-    <span class="top-bar-desc">食品/自動車機械などの輸出入、マーケティングおよび販売業務</span>
+    <span class="top-bar-desc">{{ .Site.Params.description }}</span>
     <span class="top-bar-links">
-      <a href="/en/">English</a>
-      <a href="/sitemap/">Sitemap</a>
+      <a href="{{ $switchLangURL }}">{{ $switchLangLabel }}</a>
+      <a href="{{ if $isEnglish }}/en/sitemap/{{ else }}/sitemap/{{ end }}">Sitemap</a>
     </span>
   </div>
 </div>
 <header class="site-header">
   <div class="header-inner container">
-    <a class="site-logo" href="/">
+    <a class="site-logo" href="{{ .Site.Home.RelPermalink }}">
       <img src="/imags/dch-logo.png" alt="株式会社大昌貿易行 DAH CHONG HONG(JAPAN)LTD." />
     </a>
     <nav class="site-nav">
-      {{ $pages := where .Site.RegularPages "Section" "" }}
-      {{ $home := .Site.Home }}
-      <div class="nav-item">
-        <a href="{{ $home.RelPermalink }}" class="nav-link">
-          <span class="nav-ja">{{ $home.Params.menu.main.name | default "ホーム" }}</span>
-        </a>
-      </div>
-
-      {{ range where .Site.Sections "Section" "in" (slice "company" "business" "contact") }}
+      {{ $navPaths := slice "/company" "/business" "/contact" }}
+      {{ range $navPaths }}
+      {{ with $.Site.GetPage . }}
       {{ $sectionPage := . }}
       {{ $mainMenu := $sectionPage.Params.menu.main }}
       <div class="nav-item{{ if $sectionPage.Params.sections }} has-dropdown{{ end }}">
@@ -29,7 +38,26 @@
           <span class="nav-ja">{{ $mainMenu.name | default $sectionPage.Title }}</span>
           {{ with $mainMenu.params.en }}<span class="nav-en">{{ . }}</span>{{ end }}
         </a>
-        {{ $navSections := where $sectionPage.Params.sections "nav_title" "!=" nil }}
+        {{ $navSections := slice }}
+        {{ range $section := ($sectionPage.Params.sections | default (slice)) }}
+          {{ if $section.nav_title }}
+            {{ if eq $.Site.Language.Lang "en" }}
+              {{ if eq $sectionPage.Section "company" }}
+                {{ if in (slice "section-profile" "section-history") $section.id }}
+                  {{ $navSections = $navSections | append $section }}
+                {{ end }}
+              {{ else if eq $sectionPage.Section "business" }}
+                {{ if in (slice "importedfood" "exportedfood" "exportedmotor") $section.id }}
+                  {{ $navSections = $navSections | append $section }}
+                {{ end }}
+              {{ else }}
+                {{ $navSections = $navSections | append $section }}
+              {{ end }}
+            {{ else }}
+              {{ $navSections = $navSections | append $section }}
+            {{ end }}
+          {{ end }}
+        {{ end }}
         {{ if gt (len $navSections) 0 }}
         <ul class="dropdown">
           {{ range $navSections }}
@@ -39,14 +67,19 @@
         {{ end }}
       </div>
       {{ end }}
+      {{ end }}
     </nav>
   </div>
 </header>
 
 <script>
 (function () {
-  var isCompanyPage = /^\/company\/?$/.test(location.pathname);
-  var isBusinessPage = /^\/business\/?$/.test(location.pathname);
+  var normalizedPath = location.pathname.replace(/\/+$/, '') || '/';
+  var isEnglishPage = normalizedPath === '/en' || normalizedPath.indexOf('/en/') === 0;
+  var isCompanyPage = normalizedPath === '/company' || normalizedPath === '/en/company';
+  var isBusinessPage = normalizedPath === '/business' || normalizedPath === '/en/business';
+  var companyPrefix = isEnglishPage ? '/en/company/#' : '/company/#';
+  var businessPrefix = isEnglishPage ? '/en/business/#' : '/business/#';
   var headerHeight = 0;
 
   function getHeaderHeight() {
@@ -66,7 +99,7 @@
 
   if (isCompanyPage) {
     document.addEventListener('click', function (e) {
-      var link = e.target.closest('a[href^="/company/#"]');
+      var link = e.target.closest('a[href^="' + companyPrefix + '"]');
       if (link) {
         e.preventDefault();
         var hash = link.hash;
@@ -86,7 +119,7 @@
 
   if (isBusinessPage) {
     document.addEventListener('click', function (e) {
-      var link = e.target.closest('a[href^="/business/#"]');
+      var link = e.target.closest('a[href^="' + businessPrefix + '"]');
       if (link) {
         e.preventDefault();
         var hash = link.hash;

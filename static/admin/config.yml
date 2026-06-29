@@ -1,12 +1,14 @@
+local_backend:
+  url: http://localhost:8081/api/v1
+
 backend:
-  name: git-gateway
+  name: test-repo
   branch: main
-  local_backend: true
 
 media_folder: "static/uploads"
 public_folder: "/uploads"
 
-publish_mode: editorial_workflow
+publish_mode: simple
 
 collections:
   - name: "pages"

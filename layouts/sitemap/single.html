@@ -1,0 +1,13 @@
+{{ define "main" }}
+
+{{ with .Params.hero }}
+<section class="business-logo">
+  <div class="business-logo-inner">
+    {{ if eq $.Site.Language.Lang "en" }}{{ upper .title }}{{ else }}{{ .title }}{{ end }}
+  </div>
+</section>
+{{ end }}
+
+{{ partial "render-sections.html" . }}
+
+{{ end }}

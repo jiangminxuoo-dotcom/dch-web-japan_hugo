@@ -111,6 +111,32 @@ collections:
                     fields:
                       - { label: "Image", name: "image", widget: "image" }
                       - { label: "Alt", name: "alt", widget: "string", required: false }
+              - label: "Sitemap Section"
+                name: "sitemap_section"
+                widget: "object"
+                fields:
+                  - { label: "Section ID", name: "id", widget: "string", required: false }
+                  - label: "Navigation Groups"
+                    name: "nav_groups"
+                    widget: "list"
+                    fields:
+                      - { label: "Title", name: "title", widget: "string" }
+                      - { label: "Link", name: "link", widget: "string" }
+                      - label: "Children"
+                        name: "children"
+                        widget: "list"
+                        required: false
+                        fields:
+                          - { label: "Title", name: "title", widget: "string" }
+                          - { label: "Link", name: "link", widget: "string" }
+                  - label: "Content Items"
+                    name: "content_items"
+                    widget: "list"
+                    fields:
+                      - { label: "Text", name: "text", widget: "string" }
+                      - { label: "Date", name: "date", widget: "string", required: false }
+                      - { label: "Link", name: "link", widget: "string", required: false }
+                      - { label: "Open in New Tab", name: "new_tab", widget: "boolean", required: false, default: false }
 
       - label: "Company"
         name: "company_ja"
@@ -269,6 +295,49 @@ collections:
                         required: false
                         field: { label: "Line", name: "line", widget: "string" }
 
+      - label: "Sitemap"
+        name: "sitemap_ja"
+        file: "content/sitemap.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "string", required: false }
+          - { label: "Draft", name: "draft", widget: "boolean", default: false }
+          - label: "Hero"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+          - label: "Sections"
+            name: "sections"
+            widget: "list"
+            types:
+              - label: "Sitemap Section"
+                name: "sitemap_section"
+                widget: "object"
+                fields:
+                  - { label: "Section ID", name: "id", widget: "string", required: false }
+                  - label: "Navigation Groups"
+                    name: "nav_groups"
+                    widget: "list"
+                    fields:
+                      - { label: "Title", name: "title", widget: "string" }
+                      - { label: "Link", name: "link", widget: "string" }
+                      - label: "Children"
+                        name: "children"
+                        widget: "list"
+                        required: false
+                        fields:
+                          - { label: "Title", name: "title", widget: "string" }
+                          - { label: "Link", name: "link", widget: "string" }
+                  - label: "Content Items"
+                    name: "content_items"
+                    widget: "list"
+                    fields:
+                      - { label: "Text", name: "text", widget: "string" }
+                      - { label: "Date", name: "date", widget: "string", required: false }
+                      - { label: "Link", name: "link", widget: "string", required: false }
+                      - { label: "Open in New Tab", name: "new_tab", widget: "boolean", required: false, default: false }
+
   - name: "english_pages"
     label: "English"
     files:
@@ -369,6 +438,32 @@ collections:
                     fields:
                       - { label: "Image", name: "image", widget: "image" }
                       - { label: "Alt", name: "alt", widget: "string", required: false }
+              - label: "Sitemap Section"
+                name: "sitemap_section"
+                widget: "object"
+                fields:
+                  - { label: "Section ID", name: "id", widget: "string", required: false }
+                  - label: "Navigation Groups"
+                    name: "nav_groups"
+                    widget: "list"
+                    fields:
+                      - { label: "Title", name: "title", widget: "string" }
+                      - { label: "Link", name: "link", widget: "string" }
+                      - label: "Children"
+                        name: "children"
+                        widget: "list"
+                        required: false
+                        fields:
+                          - { label: "Title", name: "title", widget: "string" }
+                          - { label: "Link", name: "link", widget: "string" }
+                  - label: "Content Items"
+                    name: "content_items"
+                    widget: "list"
+                    fields:
+                      - { label: "Text", name: "text", widget: "string" }
+                      - { label: "Date", name: "date", widget: "string", required: false }
+                      - { label: "Link", name: "link", widget: "string", required: false }
+                      - { label: "Open in New Tab", name: "new_tab", widget: "boolean", required: false, default: false }
 
       - label: "Company"
         name: "company_en"
@@ -526,3 +621,46 @@ collections:
                         widget: "list"
                         required: false
                         field: { label: "Line", name: "line", widget: "string" }
+
+      - label: "Sitemap"
+        name: "sitemap_en"
+        file: "content/en/sitemap.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "string", required: false }
+          - { label: "Draft", name: "draft", widget: "boolean", default: false }
+          - label: "Hero"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+          - label: "Sections"
+            name: "sections"
+            widget: "list"
+            types:
+              - label: "Sitemap Section"
+                name: "sitemap_section"
+                widget: "object"
+                fields:
+                  - { label: "Section ID", name: "id", widget: "string", required: false }
+                  - label: "Navigation Groups"
+                    name: "nav_groups"
+                    widget: "list"
+                    fields:
+                      - { label: "Title", name: "title", widget: "string" }
+                      - { label: "Link", name: "link", widget: "string" }
+                      - label: "Children"
+                        name: "children"
+                        widget: "list"
+                        required: false
+                        fields:
+                          - { label: "Title", name: "title", widget: "string" }
+                          - { label: "Link", name: "link", widget: "string" }
+                  - label: "Content Items"
+                    name: "content_items"
+                    widget: "list"
+                    fields:
+                      - { label: "Text", name: "text", widget: "string" }
+                      - { label: "Date", name: "date", widget: "string", required: false }
+                      - { label: "Link", name: "link", widget: "string", required: false }
+                      - { label: "Open in New Tab", name: "new_tab", widget: "boolean", required: false, default: false }

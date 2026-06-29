@@ -1,0 +1,40 @@
+<section class="sitemap-page{{ with .id }} sitemap-page--{{ . }}{{ end }}">
+  <div class="container">
+    <div class="sitemap-grid">
+      <div class="sitemap-column sitemap-column-nav">
+        <ul>
+          {{ range .nav_groups }}
+            <li>
+              <a href="{{ .link }}">{{ .title }}</a>
+              {{ with .children }}
+                <ul>
+                  {{ range . }}
+                    <li><a href="{{ .link }}">{{ .title }}</a></li>
+                  {{ end }}
+                </ul>
+              {{ end }}
+            </li>
+          {{ end }}
+        </ul>
+      </div>
+
+      <div class="sitemap-column sitemap-column-content">
+        <ul>
+          {{ range .content_items }}
+            <li>
+              {{ if .link }}
+                <a
+                  href="{{ .link }}"
+                  {{ if .new_tab }}target="_blank" rel="noopener noreferrer"{{ end }}
+                >{{ .text }}</a>
+              {{ else }}
+                <span>{{ .text }}</span>
+              {{ end }}
+              {{ with .date }} <small>({{ . }})</small>{{ end }}
+            </li>
+          {{ end }}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

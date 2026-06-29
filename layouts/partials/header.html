@@ -27,7 +27,12 @@
     <a class="site-logo" href="{{ .Site.Home.RelPermalink }}">
       <img src="/imags/dch-logo.png" alt="株式会社大昌貿易行 DAH CHONG HONG(JAPAN)LTD." />
     </a>
-    <nav class="site-nav">
+    <button class="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="site-nav" id="site-nav">
       {{ $navPaths := slice "/company" "/business" "/contact" }}
       {{ range $navPaths }}
       {{ with $.Site.GetPage . }}
@@ -35,8 +40,14 @@
       {{ $mainMenu := $sectionPage.Params.menu.main }}
       <div class="nav-item{{ if $sectionPage.Params.sections }} has-dropdown{{ end }}">
         <a href="{{ $sectionPage.RelPermalink }}" class="nav-link">
-          <span class="nav-ja">{{ $mainMenu.name | default $sectionPage.Title }}</span>
-          {{ with $mainMenu.params.en }}<span class="nav-en">{{ . }}</span>{{ end }}
+          <span class="nav-ja{{ if $isEnglish }} nav-ja--english{{ end }}">{{ if $isEnglish }}{{ upper ($mainMenu.name | default $sectionPage.Title) }}{{ else }}{{ $mainMenu.name | default $sectionPage.Title }}{{ end }}</span>
+          {{ if not $isEnglish }}
+            {{ $navEn := $mainMenu.params.en }}
+            {{ if and (not $navEn) (eq $sectionPage.RelPermalink "/contact/") }}
+              {{ $navEn = "CONTACT" }}
+            {{ end }}
+            {{ with $navEn }}<span class="nav-en">{{ . }}</span>{{ end }}
+          {{ end }}
         </a>
         {{ $navSections := slice }}
         {{ range $section := ($sectionPage.Params.sections | default (slice)) }}
@@ -70,6 +81,7 @@
       {{ end }}
     </nav>
   </div>
+  <div class="site-nav-overlay"></div>
 </header>
 
 <script>
@@ -81,6 +93,9 @@
   var companyPrefix = isEnglishPage ? '/en/company/#' : '/company/#';
   var businessPrefix = isEnglishPage ? '/en/business/#' : '/business/#';
   var headerHeight = 0;
+  var menuToggle = document.querySelector('.menu-toggle');
+  var siteNav = document.querySelector('.site-nav');
+  var navOverlay = document.querySelector('.site-nav-overlay');
 
   function getHeaderHeight() {
     var header = document.querySelector('.site-header');
@@ -95,6 +110,48 @@
     var top = target.getBoundingClientRect().top + window.pageYOffset - headerHeight;
     window.scrollTo({ top: top, behavior: 'smooth' });
     return true;
+  }
+
+  function closeMobileMenu() {
+    if (!menuToggle || !siteNav || !navOverlay) return;
+    menuToggle.classList.remove('is-active');
+    siteNav.classList.remove('is-open');
+    navOverlay.classList.remove('is-open');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('menu-open');
+  }
+
+  function openMobileMenu() {
+    if (!menuToggle || !siteNav || !navOverlay) return;
+    menuToggle.classList.add('is-active');
+    siteNav.classList.add('is-open');
+    navOverlay.classList.add('is-open');
+    menuToggle.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('menu-open');
+  }
+
+  if (menuToggle && siteNav && navOverlay) {
+    menuToggle.addEventListener('click', function () {
+      if (siteNav.classList.contains('is-open')) {
+        closeMobileMenu();
+      } else {
+        openMobileMenu();
+      }
+    });
+
+    navOverlay.addEventListener('click', closeMobileMenu);
+
+    siteNav.addEventListener('click', function (e) {
+      if (e.target.closest('a')) {
+        closeMobileMenu();
+      }
+    });
+
+    window.addEventListener('resize', function () {
+      if (window.innerWidth > 900) {
+        closeMobileMenu();
+      }
+    });
   }
 
   if (isCompanyPage) {
@@ -136,5 +193,11 @@
       }
     });
   }
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      closeMobileMenu();
+    }
+  });
 })();
 </script>

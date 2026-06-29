@@ -12,4 +12,7 @@
   </div>
   {{ end }}
 </section>
+{{ with .Params.sections }}
+  {{ partial "render-sections.html" $ }}
+{{ end }}
 {{ end }}

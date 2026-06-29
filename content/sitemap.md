@@ -2,36 +2,65 @@
 title: "サイトマップ"
 description: "サイト内ページ一覧とお知らせ。"
 draft: false
+hero:
+  title: "サイトマップ"
+sections:
+  - type: "sitemap_section"
+    id: "main"
+    nav_groups:
+      - title: "会社案内"
+        link: "/company/"
+        children:
+          - title: "会社概要"
+            link: "/company/#profile"
+          - title: "沿革"
+            link: "/company/#history"
+      - title: "事業案内"
+        link: "/business/"
+        children:
+          - title: "輸入食品部門"
+            link: "/business/#imported-food"
+          - title: "食品輸出部門"
+            link: "/business/#food-export"
+          - title: "機械輸出部門"
+            link: "/business/#machinery-export"
+      - title: "お問い合わせ"
+        link: "/contact/"
+      - title: "サイトマップ"
+        link: "/sitemap/"
+    content_items:
+      - text: "新たに大阪サテライトオフィスを開設しました。"
+        date: "2026.03.02"
+      - text: "2025年度年間売上は103億5千万円でした。"
+        date: "2026.01.27"
+      - text: "2024年度年間売上は97億8千万円でした。"
+        date: "2025.04.03"
+      - text: "2023年度年間売上は109億5千万円でした。"
+        date: "2024.02.07"
+      - text: "2022年度年間売上は101億7千万円でした。"
+        date: "2023.01.31"
+      - text: "2021年度年間売上は87億9千万円でした。"
+        date: "2022.01.31"
+      - text: "新型コロナウイルス(COVID-19)感染防止のため、一部の社員がテレワーク勤務を実施しております"
+        date: "2022.01.19"
+      - text: "2020年度年間売上は85億8千7百万円でした。"
+        date: "2021.04.22"
+      - text: "弊社が香港に輸出している青森産りんごの輸出PR動画が配信されております。"
+        link: "https://www.dch-japan.com/"
+        new_tab: true
+        date: "2020.11.12"
+      - text: "弊社が香港に輸出している宮城県蔵王梨の記事が地方新聞に掲載されました。"
+        date: "2020.09.23"
+      - text: "新型コロナウイルス(COVID-19)感染防止のため、一部の社員がテレワーク勤務を実施しております"
+        date: "2020.08.17"
+      - text: "新型コロナウイルス(COVID-19)に関する緊急事態宣言の解除に伴い、社員は通常勤務に戻りました。"
+        date: "2020.06.01"
+      - text: "2019年度年間売上は85億5千3百万円でした"
+        date: "2020.05.14"
+      - text: "新型コロナウイルス(COVID-19)感染防止のため、一部の社員がテレワーク勤務を実施しております"
+        date: "2020.05.14"
+      - text: "2018年度年間売上は108億2千5百万円でした"
+        date: "2019.03.07"
+      - text: "香港特別行政区政府　駐東京経済貿易代表部主催の『香港杯全日本 ..."
+        date: "2019.01.21"
 ---
-
-<div class="sitemap-page">
-  <div class="sitemap-grid">
-    <div class="sitemap-column sitemap-column-nav">
-      <ul>
-        <li><a href="/company/">会社案内</a>
-          <ul>
-            <li><a href="/company/#profile">会社概要</a></li>
-            <li><a href="/company/#history">沿革</a></li>
-          </ul>
-        </li>
-        <li><a href="/business/">事業案内</a>
-          <ul>
-            <li><a href="/business/#imported-food">輸入食品部門</a></li>
-            <li><a href="/business/#food-export">食品輸出部門</a></li>
-            <li><a href="/business/#machinery-export">機械輸出部門</a></li>
-          </ul>
-        </li>
-        <li><a href="/contact/">お問い合わせ</a></li>
-        <li><a href="/sitemap/">サイトマップ</a></li>
-      </ul>
-    </div>
-
-    <div class="sitemap-column sitemap-column-content">
-      <ul>
-        <li>新たに大阪サテライトオフィスを開設しました。 <small>(2026.03.02)</small></li>
-        <li>2025年度年間売上は103億5千万円でした。 <small>(2026.01.27)</small></li>
-        <li><a href="https://www.dch-japan.com/" target="_blank" rel="noopener noreferrer">弊社が香港に輸出している青森産りんごの輸出PR動画が配信されております。</a> <small>(2025.12.01)</small></li>
-      </ul>
-    </div>
-  </div>
-</div>

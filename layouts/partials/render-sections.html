@@ -17,5 +17,7 @@
     {{ partial "sections/history-table.html" $section }}
   {{- else if eq $type "business_feature" -}}
     {{ partial "sections/business-feature.html" $section }}
+  {{- else if eq $type "sitemap_section" -}}
+    {{ partial "sections/sitemap-section.html" $section }}
   {{- end -}}
 {{- end }}

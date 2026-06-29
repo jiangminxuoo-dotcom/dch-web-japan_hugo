@@ -11,6 +11,91 @@
   --bs-primary: #7b091d;
 }
 
+.sitemap-page {
+  padding: 3rem 0 4rem;
+}
+
+.sitemap-page .container {
+  overflow: hidden;
+}
+
+.sitemap-grid {
+  display: flex;
+  flex-wrap: wrap;
+  margin-right: -15px;
+  margin-left: -15px;
+}
+
+.sitemap-column {
+  flex: 0 0 50%;
+  max-width: 50%;
+  padding-right: 15px;
+  padding-left: 15px;
+}
+
+.sitemap-column ul,
+.sitemap-column ol {
+  padding-left: 20px;
+  margin-top: 0;
+  margin-bottom: 0.9375rem;
+}
+
+.sitemap-column ul {
+  list-style: disc;
+}
+
+.sitemap-column li {
+  margin: 8px 0;
+  word-break: break-word;
+  word-wrap: break-word;
+  font-size: 1rem;
+  line-height: 1.7;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+
+}
+
+.sitemap-column-nav li,
+.sitemap-column-nav a {
+  color: #0b4695;
+}
+
+.sitemap-column-content li,
+.sitemap-column-content span,
+.sitemap-column-content small {
+  color: #333333;
+}
+
+.sitemap-column a:active,
+.sitemap-column a:focus,
+.sitemap-column a:hover {
+  outline: none;
+}
+
+.sitemap-column a {
+  text-decoration: none;
+}
+
+.sitemap-column a:hover {
+  color: #777777;
+  text-decoration: underline;
+}
+
+.sitemap-column-content a {
+  color: #0b4695;
+}
+
+.sitemap-column small {
+  font-size: 82%;
+  font-weight: 400;
+}
+
+@media (max-width: 767px) {
+  .sitemap-column {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+}
+
 * {
   box-sizing: border-box;
 }
@@ -31,8 +116,6 @@ img {
   max-width: 1110px;
   width: 100%;
   margin: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
 }
 
 /* ========== TOP BAR ========== */
@@ -41,7 +124,7 @@ img {
   background-image: linear-gradient(to top, var(--bs-primary) 0, #541b25 100%);
   color: #fff;
   font-family: "Noto Sans JP", Helvetica, Arial, sans-serif;
-  font-size: 1rem;
+  font-size:.75rem;
   padding: 0.35rem 0;
 }
 
@@ -81,7 +164,7 @@ img {
   top: 0;
   left: 0;
   right: 0;
-  background: rgba(200, 35, 63, 0.85);
+  background: rgba(200, 35, 63, 0.6);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
@@ -107,6 +190,44 @@ img {
 .site-logo img {
   max-width: 240px;
   height: auto;
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  width: 44px;
+  height: 44px;
+  position: relative;
+  z-index: 320;
+  cursor: pointer;
+}
+
+.menu-toggle span {
+  display: block;
+  width: 28px;
+  height: 2px;
+  margin: 6px auto;
+  background: #ffffff;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  transform-origin: center;
+}
+
+.menu-toggle.is-active span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+.menu-toggle.is-active span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.is-active span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
+}
+
+.site-nav-overlay {
+  display: none;
 }
 
 .logo-text {
@@ -149,7 +270,6 @@ img {
   color: #fff;
   font-size: 1rem;
   text-align: center;
-  padding-bottom: 15px;
   font-family: "Noto Sans JP", "Raleway", Helvetica, Arial, sans-serif;
   font-weight: 600;
   padding-left: 17px;
@@ -169,10 +289,14 @@ img {
   font-size: 0.95rem;
 }
 
+.nav-ja--english {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
 .nav-en {
   font-size: 0.7rem;
-  font-weight: 500;
-  opacity: 0.85;
+  font-weight: bold;
   margin-top: 0.15rem;
   letter-spacing: 0.03em;
 }
@@ -1076,16 +1200,171 @@ html {
 }
 
 @media (max-width: 900px) {
+  body.menu-open {
+    overflow: hidden;
+  }
+
+  .top-bar {
+    padding: 0.5rem 0;
+  }
+
+  .top-bar-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    position: relative;
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .top-bar-desc {
+    width: 100%;
+    text-align: left;
+  }
+
+  .top-bar-links {
+    align-self: flex-end;
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .top-bar-links a {
+    margin-left: 0;
+  }
+
+  .header-inner {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .site-logo {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .menu-toggle {
+    display: block;
+  }
+
+  .site-nav {
+    display: flex;
+    position: fixed;
+    top: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: min(82vw, 340px);
+    height: 100vh;
+    padding: 90px 0 24px;
+    background: #c8233f;
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    z-index: 310;
+    overflow-y: auto;
+  }
+
+  .site-nav.is-open {
+    transform: translateX(0);
+  }
+
+  .site-nav-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 300;
+  }
+
+  .site-nav-overlay.is-open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .nav-item,
+  .nav-item.has-dropdown {
+    display: block;
+  }
+
+  .nav-link {
+    height: auto;
+    min-height: 64px;
+    align-items: flex-start;
+    padding: 1rem 1.25rem;
+    border-left: 0;
+    border-right: 0;
+    border-top: 1px solid #961a2f;
+  }
+
+  .nav-item:last-child .nav-link {
+    border-right: 0;
+    border-bottom: 1px solid #961a2f;
+  }
+
+  .has-dropdown .dropdown {
+    position: static;
+    display: block;
+    min-width: 0;
+    border: 0;
+    border-left: 0;
+    box-shadow: none;
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .dropdown li a {
+    white-space: normal;
+    padding: 0.75rem 1.5rem;
+    color: #ffffff;
+  }
+
+  .dropdown li a:hover {
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+  }
+
   .hero-slider {
-    height: 480px;
+    height: auto;
+    min-height: 0;
+    padding: 5%;
+  }
+
+  .hero-slider .swiper-slide {
+    height: auto;
+    min-height: 0;
+  }
+
+  .slide-bg,
+  .slide-bg-cropped {
+    inset: 0;
+    height: 100%;
+  }
+
+  .slide-content {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    padding: 3rem 0;
   }
 
   .slide-content-inner h2 {
     font-size: clamp(1.6rem, 6vw, 2.4rem);
   }
 
-  .site-nav {
-    display: none;
+  .business-image-grid {
+    position: relative;
+    flex-direction: column;
+  }
+
+  .business-image-box {
+    flex: 0 0 100%;
+    max-width: 100%;
+    width: 100%;
   }
 
   .footer-left,
@@ -1169,7 +1448,6 @@ html {
 }
 
 .business-image-overlay {
-  position: absolute;
   top: 0;
   left: 0;
   width: 100%;

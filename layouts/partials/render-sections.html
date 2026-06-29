@@ -1,0 +1,21 @@
+{{- $page := . -}}
+{{- range $section := $page.Params.sections }}
+  {{- $type := $section.type | default "" -}}
+  {{- if eq $type "hero_swiper" -}}
+    {{ partial "sections/hero-swiper.html" $section }}
+  {{- else if eq $type "news_section" -}}
+    {{ partial "sections/news-section.html" $section }}
+  {{- else if eq $type "business_image_grid" -}}
+    {{ partial "sections/business-image-grid.html" $section }}
+  {{- else if eq $type "simple_content" -}}
+    {{ partial "sections/simple-content.html" $section }}
+  {{- else if eq $type "logo_group" -}}
+    {{ partial "sections/logo-group.html" $section }}
+  {{- else if eq $type "profile_table" -}}
+    {{ partial "sections/profile-table.html" $section }}
+  {{- else if eq $type "history_table" -}}
+    {{ partial "sections/history-table.html" $section }}
+  {{- else if eq $type "business_feature" -}}
+    {{ partial "sections/business-feature.html" $section }}
+  {{- end -}}
+{{- end }}

@@ -1,0 +1,30 @@
+<section class="business-section"{{ with .id }} id="{{ . }}"{{ end }}>
+  <div class="business-row container">
+    <div class="business-image-col" style="background-image: url('{{ .image }}');">
+      <div class="business-image-overlay">
+        {{ with .title }}<h2>{{ . }}</h2>{{ end }}
+        {{ with .subtitle }}<p>{{ . }}</p>{{ end }}
+      </div>
+    </div>
+    <div class="business-text-col">
+      {{ with .description }}<p class="business-desc">{{ . }}</p>{{ end }}
+      {{ with .badge }}<span class="business-badge">{{ . }}</span>{{ end }}
+      {{ with .items_text }}<p class="business-items">{{ . }}</p>{{ end }}
+    </div>
+  </div>
+
+  <div class="business-gallery container">
+    <div class="business-gallery-row">
+      {{ range .gallery }}
+      <div class="business-gallery-item">
+        <img src="{{ .image }}" alt="{{ .alt | default "Business Image" }}">
+        {{ with .caption }}
+        <div class="business-item-caption">
+          {{ range . }}<p>{{ . }}</p>{{ end }}
+        </div>
+        {{ end }}
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>

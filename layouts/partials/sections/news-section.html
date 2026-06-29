@@ -1,0 +1,17 @@
+<section class="news-section">
+  <div class="news-inner container">
+    <div class="news-header">
+      <div class="news-title-wrap">
+        {{ with .title }}<h2 class="news-title">{{ . }}</h2>{{ end }}
+        {{ with .subtitle }}<span class="news-subtitle">{{ . }}</span>{{ end }}
+      </div>
+    </div>
+    <div class="news-content">
+      <ul class="news-list">
+        {{ range .items }}
+        <li>{{ .text }} {{ with .date }}<span class="news-date">{{ . }}</span>{{ end }}</li>
+        {{ end }}
+      </ul>
+    </div>
+  </div>
+</section>

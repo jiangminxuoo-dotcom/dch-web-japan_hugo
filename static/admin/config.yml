@@ -11,15 +11,260 @@ public_folder: "/uploads"
 publish_mode: simple
 
 collections:
-  - name: "pages"
-    label: "Pages"
-    folder: "content"
-    create: true
-    slug: "{{slug}}"
-    extension: "md"
-    format: "frontmatter"
-    fields:
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Date", name: "date", widget: "datetime" }
-      - { label: "Draft", name: "draft", widget: "boolean", default: false }
-      - { label: "Body", name: "body", widget: "markdown" }
+  - name: "site_pages"
+    label: "Site Pages"
+    files:
+      - label: "Home"
+        name: "home"
+        file: "content/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "string", required: false }
+          - { label: "Date", name: "date", widget: "datetime", required: false }
+          - { label: "Draft", name: "draft", widget: "boolean", default: false }
+          - label: "Main Menu"
+            name: "menu"
+            widget: "object"
+            fields:
+              - label: "Header Menu"
+                name: "main"
+                widget: "object"
+                fields:
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "Weight", name: "weight", widget: "number", value_type: "int" }
+              - label: "Footer Menu"
+                name: "footer"
+                widget: "object"
+                fields:
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "Weight", name: "weight", widget: "number", value_type: "int" }
+          - label: "Sections"
+            name: "sections"
+            widget: "list"
+            types:
+              - label: "Hero Swiper"
+                name: "hero_swiper"
+                widget: "object"
+                fields:
+                  - label: "Slides"
+                    name: "slides"
+                    widget: "list"
+                    fields:
+                      - { label: "Image", name: "image", widget: "image" }
+                      - { label: "Title", name: "title", widget: "string", required: false }
+                      - { label: "Subtitle", name: "subtitle", widget: "string", required: false }
+                      - { label: "Description", name: "description", widget: "text", required: false }
+                      - label: "Align"
+                        name: "align"
+                        widget: "select"
+                        options: ["text-left", "text-center", "text-right"]
+                      - { label: "Button Text", name: "button_text", widget: "string", required: false }
+                      - { label: "Button Link", name: "button_link", widget: "string", required: false }
+                      - { label: "Button Class", name: "button_style", widget: "string", required: false }
+                      - { label: "Background Class", name: "background_class", widget: "string", required: false }
+              - label: "News Section"
+                name: "news_section"
+                widget: "object"
+                fields:
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Subtitle", name: "subtitle", widget: "string", required: false }
+                  - label: "Items"
+                    name: "items"
+                    widget: "list"
+                    fields:
+                      - { label: "Text", name: "text", widget: "string" }
+                      - { label: "Date", name: "date", widget: "string", required: false }
+              - label: "Business Image Grid"
+                name: "business_image_grid"
+                widget: "object"
+                fields:
+                  - label: "Items"
+                    name: "items"
+                    widget: "list"
+                    fields:
+                      - { label: "Title", name: "title", widget: "string" }
+                      - { label: "Subtitle", name: "subtitle", widget: "string", required: false }
+                      - { label: "Image", name: "image", widget: "image" }
+              - label: "Simple Content"
+                name: "simple_content"
+                widget: "object"
+                fields:
+                  - { label: "Variant", name: "variant", widget: "string", required: false }
+                  - { label: "Section ID", name: "id", widget: "string", required: false }
+                  - { label: "Navigation Title", name: "nav_title", widget: "string", required: false }
+                  - { label: "Eyebrow", name: "eyebrow", widget: "string", required: false }
+                  - { label: "Icon", name: "icon", widget: "image", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Body", name: "body", widget: "text" }
+              - label: "Logo Group"
+                name: "logo_group"
+                widget: "object"
+                fields:
+                  - { label: "Variant", name: "variant", widget: "string", required: false }
+                  - { label: "Section ID", name: "id", widget: "string", required: false }
+                  - { label: "Eyebrow", name: "eyebrow", widget: "string", required: false }
+                  - { label: "Icon", name: "icon", widget: "image", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - label: "Logos"
+                    name: "logos"
+                    widget: "list"
+                    fields:
+                      - { label: "Image", name: "image", widget: "image" }
+                      - { label: "Alt", name: "alt", widget: "string", required: false }
+
+      - label: "Company"
+        name: "company"
+        file: "content/company/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "string", required: false }
+          - { label: "Draft", name: "draft", widget: "boolean", default: false }
+          - label: "Main Menu"
+            name: "menu"
+            widget: "object"
+            fields:
+              - label: "Header Menu"
+                name: "main"
+                widget: "object"
+                fields:
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "Weight", name: "weight", widget: "number", value_type: "int" }
+                  - label: "Params"
+                    name: "params"
+                    widget: "object"
+                    required: false
+                    fields:
+                      - { label: "English Label", name: "en", widget: "string", required: false }
+              - label: "Footer Menu"
+                name: "footer"
+                widget: "object"
+                fields:
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "Weight", name: "weight", widget: "number", value_type: "int" }
+          - label: "Hero"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Background Image", name: "background_image", widget: "image" }
+          - label: "Sections"
+            name: "sections"
+            widget: "list"
+            types:
+              - label: "Simple Content"
+                name: "simple_content"
+                widget: "object"
+                fields:
+                  - { label: "Variant", name: "variant", widget: "string", required: false }
+                  - { label: "Section ID", name: "id", widget: "string", required: false }
+                  - { label: "Navigation Title", name: "nav_title", widget: "string", required: false }
+                  - { label: "Eyebrow", name: "eyebrow", widget: "string", required: false }
+                  - { label: "Icon", name: "icon", widget: "image", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Body", name: "body", widget: "text" }
+              - label: "Logo Group"
+                name: "logo_group"
+                widget: "object"
+                fields:
+                  - { label: "Section ID", name: "id", widget: "string", required: false }
+                  - { label: "Eyebrow", name: "eyebrow", widget: "string", required: false }
+                  - { label: "Icon", name: "icon", widget: "image", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - label: "Logos"
+                    name: "logos"
+                    widget: "list"
+                    fields:
+                      - { label: "Image", name: "image", widget: "image" }
+                      - { label: "Alt", name: "alt", widget: "string", required: false }
+              - label: "Company Profile Table"
+                name: "profile_table"
+                widget: "object"
+                fields:
+                  - { label: "Section ID", name: "id", widget: "string", required: false }
+                  - { label: "Navigation Title", name: "nav_title", widget: "string", required: false }
+                  - { label: "Icon", name: "icon", widget: "image", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Subtitle", name: "subtitle", widget: "string", required: false }
+                  - label: "Rows"
+                    name: "rows"
+                    widget: "list"
+                    fields:
+                      - { label: "Label", name: "label", widget: "string" }
+                      - { label: "Value", name: "value", widget: "text" }
+              - label: "History Table"
+                name: "history_table"
+                widget: "object"
+                fields:
+                  - { label: "Section ID", name: "id", widget: "string", required: false }
+                  - { label: "Navigation Title", name: "nav_title", widget: "string", required: false }
+                  - { label: "Icon", name: "icon", widget: "image", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Subtitle", name: "subtitle", widget: "string", required: false }
+                  - label: "Rows"
+                    name: "rows"
+                    widget: "list"
+                    fields:
+                      - { label: "Year", name: "year", widget: "string" }
+                      - { label: "Text", name: "text", widget: "text" }
+
+      - label: "Business"
+        name: "business"
+        file: "content/business/_index.md"
+        fields:
+          - { label: "Title", name: "title", widget: "string" }
+          - { label: "Description", name: "description", widget: "string", required: false }
+          - { label: "Draft", name: "draft", widget: "boolean", default: false }
+          - label: "Main Menu"
+            name: "menu"
+            widget: "object"
+            fields:
+              - label: "Header Menu"
+                name: "main"
+                widget: "object"
+                fields:
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "Weight", name: "weight", widget: "number", value_type: "int" }
+                  - label: "Params"
+                    name: "params"
+                    widget: "object"
+                    required: false
+                    fields:
+                      - { label: "English Label", name: "en", widget: "string", required: false }
+              - label: "Footer Menu"
+                name: "footer"
+                widget: "object"
+                fields:
+                  - { label: "Name", name: "name", widget: "string" }
+                  - { label: "Weight", name: "weight", widget: "number", value_type: "int" }
+          - label: "Hero"
+            name: "hero"
+            widget: "object"
+            fields:
+              - { label: "Title", name: "title", widget: "string" }
+          - label: "Sections"
+            name: "sections"
+            widget: "list"
+            types:
+              - label: "Business Feature"
+                name: "business_feature"
+                widget: "object"
+                fields:
+                  - { label: "Section ID", name: "id", widget: "string" }
+                  - { label: "Navigation Title", name: "nav_title", widget: "string", required: false }
+                  - { label: "Title", name: "title", widget: "string" }
+                  - { label: "Subtitle", name: "subtitle", widget: "string", required: false }
+                  - { label: "Main Image", name: "image", widget: "image" }
+                  - { label: "Description", name: "description", widget: "text" }
+                  - { label: "Badge", name: "badge", widget: "string", required: false }
+                  - { label: "Items Text", name: "items_text", widget: "text", required: false }
+                  - label: "Gallery"
+                    name: "gallery"
+                    widget: "list"
+                    fields:
+                      - { label: "Image", name: "image", widget: "image" }
+                      - { label: "Alt", name: "alt", widget: "string", required: false }
+                      - label: "Caption Lines"
+                        name: "caption"
+                        widget: "list"
+                        required: false
+                        field: { label: "Line", name: "line", widget: "string" }

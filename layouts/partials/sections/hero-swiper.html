@@ -1,0 +1,20 @@
+<section class="hero-slider swiper">
+  <div class="swiper-wrapper">
+    {{ range .slides }}
+    <div class="swiper-slide">
+      <div class="slide-bg {{ .background_class }}" style="background-image: url('{{ .image }}');"></div>
+      <div class="slide-content">
+        <div class="slide-content-inner {{ .align }}">
+          {{ with .title }}<h2>{{ . }}</h2>{{ end }}
+          {{ with .subtitle }}<p class="slide-subtitle">{{ . }}</p>{{ end }}
+          {{ with .description }}<p class="slide-desc">{{ . | replaceRE "\n" "<br>" | safeHTML }}</p>{{ end }}
+          {{ if and .button_text .button_link }}
+          <a class="{{ .button_style | default "btn btn-primary" }}" href="{{ .button_link }}">{{ .button_text }}</a>
+          {{ end }}
+        </div>
+      </div>
+    </div>
+    {{ end }}
+  </div>
+  <div class="swiper-pagination"></div>
+</section>

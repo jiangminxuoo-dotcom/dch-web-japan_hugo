@@ -13,22 +13,31 @@
       <img src="/imags/dch-logo.png" alt="株式会社大昌貿易行 DAH CHONG HONG(JAPAN)LTD." />
     </a>
     <nav class="site-nav">
-      {{ range .Site.Menus.main }}
-      {{ if not .Parent }}
-      <div class="nav-item{{ if .HasChildren }} has-dropdown{{ end }}">
-        <a href="{{ .URL }}" class="nav-link">
-          <span class="nav-ja">{{ .Name }}</span>
-          {{ with .Params.en }}<span class="nav-en">{{ . }}</span>{{ end }}
+      {{ $pages := where .Site.RegularPages "Section" "" }}
+      {{ $home := .Site.Home }}
+      <div class="nav-item">
+        <a href="{{ $home.RelPermalink }}" class="nav-link">
+          <span class="nav-ja">{{ $home.Params.menu.main.name | default "ホーム" }}</span>
         </a>
-        {{ if .HasChildren }}
+      </div>
+
+      {{ range where .Site.Sections "Section" "in" (slice "company" "business" "contact") }}
+      {{ $sectionPage := . }}
+      {{ $mainMenu := $sectionPage.Params.menu.main }}
+      <div class="nav-item{{ if $sectionPage.Params.sections }} has-dropdown{{ end }}">
+        <a href="{{ $sectionPage.RelPermalink }}" class="nav-link">
+          <span class="nav-ja">{{ $mainMenu.name | default $sectionPage.Title }}</span>
+          {{ with $mainMenu.params.en }}<span class="nav-en">{{ . }}</span>{{ end }}
+        </a>
+        {{ $navSections := where $sectionPage.Params.sections "nav_title" "!=" nil }}
+        {{ if gt (len $navSections) 0 }}
         <ul class="dropdown">
-          {{ range .Children }}
-          <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+          {{ range $navSections }}
+          <li><a href="{{ $sectionPage.RelPermalink }}#{{ .id }}">{{ .nav_title }}</a></li>
           {{ end }}
         </ul>
         {{ end }}
       </div>
-      {{ end }}
       {{ end }}
     </nav>
   </div>

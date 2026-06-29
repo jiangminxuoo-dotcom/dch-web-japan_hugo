@@ -1,0 +1,10 @@
+<section class="business-image-grid">
+  {{ range .items }}
+  <div class="business-image-box" style="background-image: url('{{ .image }}');">
+    <div class="business-image-overlay">
+      {{ with .title }}<h3>{{ . }}</h3>{{ end }}
+      {{ with .subtitle }}<p>{{ . }}</p>{{ end }}
+    </div>
+  </div>
+  {{ end }}
+</section>

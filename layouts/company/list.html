@@ -1,106 +1,11 @@
 {{ define "main" }}
-<section class="company-logo" style="background-image: url('/imags/tokyo-1920.jpg');">
+{{ with .Params.hero }}
+<section class="company-logo" style="background-image: url('{{ .background_image }}');">
   <div class="company-logo-inner">
-    会社案内
+    {{ .title }}
   </div>
 </section>
-<section class="company-hero" id="profile">
-  <div class="company-hero-inner container">
-    <img src="/imags/dch-icon.png" alt="DCH Icon" class="greeting-icon">
-    <h2 class="greeting-title">会社概要</h2>
-    <span class="greeting-subtitle-en">Company Profile</span>
-    <div class="container">
-      <table class="company-profile-table">
-        <tbody>
-          <tr>
-            <th>社　名</th>
-            <td>株式會社　大昌貿易行　（タイショウボウエキコウ）</td>
-          </tr>
-          <tr>
-            <th>設　立</th>
-            <td>１９５１年１０月３１日</td>
-          </tr>
-          <tr>
-            <th>資本金</th>
-            <td>４億８,０００万円</td>
-          </tr>
-          <tr>
-            <th>事業内容</th>
-            <td>食品・自動車・機械などの輸出入、マーケティングかつ販売業務。</td>
-          </tr>
-          <tr>
-            <th>代表取締役社長</th>
-            <td>細貝　孝一</td>
-          </tr>
-          <tr>
-            <th>会計監査</th>
-            <td>PwC</td>
-          </tr>
-          <tr>
-            <th>主要取引銀行</th>
-            <td>三井住友銀行、みずほ銀行、三菱ＵＦＪ銀行、香港上海銀行、中国工商銀行東京支店</td>
-          </tr>
-          <tr>
-            <th>加入団体</th>
-            <td>東京商工会議所会員、日本乾果物輸入協会会員、日本ナッツ協会会員、日本加工食品卸協会員</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
+{{ end }}
 
-<section class="company-hero" id="history">
-  <div class="company-hero-inner container">
-    <img src="/imags/dch-icon.png" alt="DCH Icon" class="greeting-icon">
-    <h2 class="greeting-title">沿革</h2>
-    <span class="greeting-subtitle-en">History</span>
-    <div class="container">
-      <table class="company-history-table">
-        <tbody>
-          <tr>
-            <th>1950年7月</th>
-            <td>大昌貿易行有限公司の日本支店として、東京日比谷・三信ビルで輸出入および国内販売業務を開始。</td>
-          </tr>
-          <tr>
-            <th>1951年10月</th>
-            <td>日本法人、株式會社大昌貿易行を資本金500万円で設立。</td>
-          </tr>
-          <tr>
-            <th>1984年1月</th>
-            <td>資本金4億8,000万円に増資。</td>
-          </tr>
-          <tr>
-            <th>1984年5月</th>
-            <td>100%出資の子会社の安達貿易株式会社を設立。</td>
-          </tr>
-          <tr>
-            <th>1991年11月</th>
-            <td>CITICパシフィック(CITIC PACIFIC LIMITED)が大昌貿易行のホールディングカンパニーである恒昌(HANG CHONG)を買収。</td>
-          </tr>
-          <tr>
-            <th>2007年7月</th>
-            <td>株式會社大昌貿易行を傘下にした持株会社、日本大昌行集団株式会社を設立。</td>
-          </tr>
-          <tr>
-            <th>2007年10月</th>
-            <td>DCH (JAPAN) GROUPの親会社 大昌行集団有限公司 (DAH CHONG HONG HOLDINGS LTD.) が香港証券取引所に上場 。</td>
-          </tr>
-          <tr>
-            <th>2008年1月</th>
-            <td>株式會社大昌貿易行の不動産部門を分割して、合力不動産開発株式会社を設立。</td>
-          </tr>
-          <tr>
-            <th>2018年1月</th>
-            <td>株式會社大昌貿易行が日本大昌行集団株式会社と安達貿易株式会社を吸収合併。</td>
-          </tr>
-          <tr>
-            <th>2026年3月</th>
-            <td>西日本エリアの業務拡大と顧客サポートの強化を目的に、大阪サテライトオフィス（大阪市中央区）を開設。</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
+{{ partial "render-sections.html" . }}
 {{ end }}

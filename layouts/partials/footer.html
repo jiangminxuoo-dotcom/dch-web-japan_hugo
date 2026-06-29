@@ -1,27 +1,27 @@
 <footer class="site-footer">
-  <!-- 主内容板块 -->
   <div class="footer-main">
     <div class="container footer-main-inner">
-      <!-- 左侧：菜单导航 + 电话 -->
       <div class="footer-left">
         <ul class="footer-menu-list">
-          <li class="footer-menu-li"><a href="/" class="footer-menu-item">ホーム</a></li>
+          {{ $home := .Site.Home }}
+          <li class="footer-menu-li"><a href="{{ $home.RelPermalink }}" class="footer-menu-item">{{ $home.Params.menu.footer.name | default "ホーム" }}</a></li>
+
+          {{ range where .Site.Sections "Section" "in" (slice "company" "business" "contact") }}
+          {{ $sectionPage := . }}
+          {{ $footerMenu := $sectionPage.Params.menu.footer }}
           <li class="footer-menu-li">
-            <a href="/company/" class="footer-menu-item">会社案内</a>
+            <a href="{{ $sectionPage.RelPermalink }}" class="footer-menu-item">{{ $footerMenu.name | default $sectionPage.Title }}</a>
+            {{ $navSections := where $sectionPage.Params.sections "nav_title" "!=" nil }}
+            {{ if gt (len $navSections) 0 }}
             <ul class="footer-submenu">
-              <li class="footer-submenu-li"><a href="/company/about/" class="footer-submenu-item">会社概要</a></li>
-              <li class="footer-submenu-li"><a href="/company/history/" class="footer-submenu-item">沿革</a></li>
+              {{ range $navSections }}
+              <li class="footer-submenu-li"><a href="{{ $sectionPage.RelPermalink }}#{{ .id }}" class="footer-submenu-item">{{ .nav_title }}</a></li>
+              {{ end }}
             </ul>
+            {{ end }}
           </li>
-          <li class="footer-menu-li">
-            <a href="/business/" class="footer-menu-item">事業案内</a>
-            <ul class="footer-submenu">
-              <li class="footer-submenu-li"><a href="/business/imported-food/" class="footer-submenu-item">輸入食品部門</a></li>
-              <li class="footer-submenu-li"><a href="/business/exported-food/" class="footer-submenu-item">食品輸出部門</a></li>
-              <li class="footer-submenu-li"><a href="/business/exported-motor/" class="footer-submenu-item">機械輸出部門</a></li>
-            </ul>
-          </li>
-          <li class="footer-menu-li"><a href="/contact/" class="footer-menu-item">お問い合わせ</a></li>
+          {{ end }}
+
           <li class="footer-menu-li"><a href="/sitemap/" class="footer-menu-item">サイトマップ</a></li>
           <li class="footer-menu-li"><a href="/en/" class="footer-menu-item">ENGLISH</a></li>
         </ul>
@@ -49,14 +49,12 @@
         </div>
       </div>
 
-      <!-- 右侧：公司信息 + 地图 -->
       <div class="footer-right">
         <h3 class="footer-company-name">
           株式会社大昌貿易行
           <span class="footer-company-kana">（タイショウボウエキコウ）</span>
         </h3>
 
-        <!-- 东京本部 -->
         <div class="office-section">
           <h4 class="office-title">東京本部</h4>
           <div class="office-content">
@@ -81,7 +79,6 @@
           </div>
         </div>
 
-        <!-- 大阪办公室 -->
         <div class="office-section">
           <h4 class="office-title">大阪サテライトオフィス</h4>
           <div class="office-content">
@@ -105,14 +102,12 @@
     </div>
   </div>
 
-  <!-- 返回顶部按钮 -->
   <a href="#" class="back-to-top" onclick="window.scrollTo({top: 0, behavior: 'smooth'}); return false;" aria-label="トップへ戻る">
     <svg class="back-to-top-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <polyline points="18 15 12 9 6 15"></polyline>
     </svg>
   </a>
 
-  <!-- 底部版权板块 -->
   <div class="site-footer-bottom">
     <div class="site-info">
       &copy; 2026 株式會社大昌貿易行【DCHJ】. All rights reserved.

@@ -1,0 +1,19 @@
+<section class="company-hero"{{ with .id }} id="{{ . }}"{{ end }}>
+  <div class="company-hero-inner container">
+    {{ with .icon }}<img src="{{ . }}" alt="DCH Icon" class="greeting-icon">{{ end }}
+    {{ with .title }}<h2 class="greeting-title">{{ . }}</h2>{{ end }}
+    {{ with .subtitle }}<span class="greeting-subtitle-en">{{ . }}</span>{{ end }}
+    <div class="container">
+      <table class="company-profile-table">
+        <tbody>
+          {{ range .rows }}
+          <tr>
+            <th>{{ .label }}</th>
+            <td>{{ .value }}</td>
+          </tr>
+          {{ end }}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>

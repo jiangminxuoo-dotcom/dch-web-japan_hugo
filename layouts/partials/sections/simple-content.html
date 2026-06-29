@@ -1,0 +1,8 @@
+<section class="{{ if eq .variant "greeting" }}greeting-section{{ else }}content-section{{ end }}"{{ with .id }} id="{{ . }}"{{ end }}>
+  <div class="greeting-inner">
+    {{ with .eyebrow }}<span class="greeting-subtitle-en">{{ . }}</span>{{ end }}
+    {{ with .icon }}<img src="{{ . }}" alt="DCH Icon" class="greeting-icon">{{ end }}
+    {{ with .title }}<h2 class="greeting-title">{{ . }}</h2>{{ end }}
+    {{ with .body }}<p class="greeting-text">{{ . | replaceRE "\n" "<br>" | safeHTML }}</p>{{ end }}
+  </div>
+</section>

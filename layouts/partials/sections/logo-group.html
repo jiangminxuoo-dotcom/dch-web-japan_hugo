@@ -1,0 +1,14 @@
+<section class="group-section"{{ with .id }} id="{{ . }}"{{ end }}>
+  <div class="greeting-inner">
+    {{ with .eyebrow }}<span class="greeting-subtitle-en">{{ . }}</span>{{ end }}
+    {{ with .icon }}<img src="{{ . }}" alt="DCH Icon" class="greeting-icon">{{ end }}
+    {{ with .title }}<h2 class="greeting-title">{{ . }}</h2>{{ end }}
+    <div class="group-logos">
+      {{ range .logos }}
+      <div class="group-icon">
+        <img src="{{ .image }}" alt="{{ .alt | default "Group Logo" }}" class="group-img">
+      </div>
+      {{ end }}
+    </div>
+  </div>
+</section>

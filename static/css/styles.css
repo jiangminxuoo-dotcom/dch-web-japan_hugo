@@ -124,7 +124,7 @@ img {
   background-image: linear-gradient(to top, var(--bs-primary) 0, #541b25 100%);
   color: #fff;
   font-family: "Noto Sans JP", Helvetica, Arial, sans-serif;
-  font-size:.75rem;
+  font-size: .75rem;
   padding: 0.35rem 0;
 }
 
@@ -797,6 +797,27 @@ img {
   background-repeat: no-repeat;
 }
 
+@media (max-width: 900px) {
+  .company-logo::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 0;
+  }
+
+  .company-logo-inner {
+    font-family: "Noto Sans JP", Helvetica, Arial, sans-serif;
+    font-size: 2rem;
+    line-height: 1.7;
+    position: relative;
+    z-index: 1;
+  }
+}
+
 .company-profile-section {
   padding: 4.375rem 0;
   background: #fff;
@@ -864,6 +885,8 @@ img {
 @media (max-width: 900px) {
   .company-hero {
     padding: 14% 0;
+    padding-right: 15px;
+    padding-left: 15px;
   }
 
   .company-profile-table,
@@ -871,17 +894,67 @@ img {
     table-layout: auto;
   }
 
+  .company-profile-table tr,
+  .company-history-table tr {
+    display: table-row;
+  }
+
   .company-profile-table th,
   .company-profile-table td,
   .company-history-table th,
   .company-history-table td {
-    display: block;
-    width: 100%;
+    display: table-cell;
+    width: auto;
   }
 
-  .company-profile-table th,
+  .company-profile-table th {
+    border-top: 0;
+    border-bottom: 2px solid #c8233f;
+    letter-spacing: 1px;
+    min-width: 130px;
+    padding: .75rem;
+    vertical-align: top;
+    line-height: 1.42857;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .company-profile-table td {
+    border-bottom: 2px solid #ccc;
+    font-size: 14px;
+    color: #333;
+    padding: .75rem;
+    vertical-align: top;
+  }
+
+  .company-history-table tr {
+    display: table-row;
+  }
+
+  .company-history-table th,
+  .company-history-table td {
+    display: table-cell;
+    width: auto;
+  }
+
   .company-history-table th {
-    min-width: 0;
+    border-top: 0;
+    border-bottom: 2px solid #d1ca3a;
+    letter-spacing: 1px;
+    min-width: 110px;
+    padding: .75rem;
+    vertical-align: top;
+    line-height: 1.42857;
+    font-size: 14px;
+    text-align: left;
+  }
+
+  .company-history-table td {
+    border-bottom: 2px solid #eee;
+    font-size: 1rem;
+    color: #333;
+    padding: .75rem;
+    vertical-align: top;
   }
 }
 
@@ -1200,6 +1273,26 @@ html {
 }
 
 @media (max-width: 900px) {
+  .back-to-top {
+    right: 0;
+    left: 0;
+    margin: auto;
+    bottom: 90px;
+  }
+
+  .site-footer-bottom {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .site-footer-bottom .site-info {
+    text-align: center;
+    padding: 35px 0;
+    font-weight: 500;
+    color: #bbbbbb;
+    line-height: 1.7;
+  }
+
   body.menu-open {
     overflow: hidden;
   }
@@ -1251,17 +1344,16 @@ html {
   .site-nav {
     display: flex;
     position: fixed;
-    top: 0;
+    top: 130px;
     right: 0;
     flex-direction: column;
     align-items: stretch;
     justify-content: flex-start;
-    width: min(82vw, 340px);
+    width: 100%;
     height: 100vh;
     padding: 90px 0 24px;
     background: #c8233f;
-    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
-    transform: translateX(100%);
+    transform: translateX(calc(100% + 30px));
     transition: transform 0.3s ease;
     z-index: 310;
     overflow-y: auto;
@@ -1269,6 +1361,7 @@ html {
 
   .site-nav.is-open {
     transform: translateX(0);
+    box-shadow: -8px 0 30px rgba(0, 0, 0, 0.2);
   }
 
   .site-nav-overlay {
@@ -1359,6 +1452,16 @@ html {
   .business-image-grid {
     position: relative;
     flex-direction: column;
+
+    .business-image-overlay {
+      display: block;
+      color: #fff;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, .2);
+    }
   }
 
   .business-image-box {
@@ -1395,6 +1498,17 @@ html {
   }
 }
 
+@media (max-width: 900px) {
+  .business-logo {
+    padding: 0px !important;
+  }
+
+  .business-logo-inner {
+    font-size: 2rem;
+    font-family: "Raleway", Helvetica, Arial, sans-serif;
+  }
+}
+
 /* ========== BUSINESS PAGE ========== */
 .business-logo {
   padding: 30px 0px;
@@ -1402,7 +1516,6 @@ html {
   background: #f8f9f9;
   border-bottom: 1px solid #e9e9e9;
   position: relative;
-
 }
 
 .business-logo-inner {
@@ -1555,10 +1668,69 @@ html {
 
 @media (max-width: 900px) {
 
+  .business-section {
+    padding-top: 0rem !important;
+  }
+
+  .business-row {
+    margin-bottom: 3rem;
+  }
+
+  .business-gallery {
+    margin-top: 0rem !important;
+    margin-bottom: 6rem !important;
+  }
+
   .business-image-col,
   .business-text-col {
     flex: 0 0 100%;
     max-width: 100%;
+  }
+
+  .business-row {
+
+
+    .business-image-col {
+      text-shadow: 0 2px 8px rgba(0, 0, 0, .3);
+    }
+
+    .business-image-overlay {
+      min-height: 300px;
+      padding: 0rem;
+      padding-top: 3rem !important;
+      padding-bottom: 3rem !important;
+      /* font-size: 1rem; */
+      color: #fff;
+
+      margin-bottom: 0.9375rem;
+      -webkit-font-smoothing: antialiased;
+      font-family: "Noto Sans JP", Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+      font-weight: 400;
+      display: block;
+      text-align: justify;
+    }
+
+    .business-image-overlay h2 {
+      font-size: 32px;
+      color: #fff;
+
+      margin-bottom: 0.9375rem;
+      font-weight: 600;
+    }
+
+    .business-image-overlay p {
+      font-size: 1rem;
+      -webkit-font-smoothing: antialiased;
+      font-family: "Noto Sans JP", Helvetica, Arial, sans-serif;
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    .business-gallery-row {
+      display: flex;
+      flex-wrap: wrap;
+    }
   }
 
   .business-gallery-item {
@@ -1574,19 +1746,26 @@ html {
   .business-desc {
     font-size: 1rem;
   }
+
+  .sitemap-page {
+    padding-right: 15px;
+    padding-left: 15px;
+  }
 }
 
 @media (max-width: 600px) {
+  .business-gallery-row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
   .business-gallery-item {
-    flex: 0 0 100%;
-    max-width: 100%;
+    flex: 0 0 50%;
+    max-width: 50%;
   }
 
   .business-logo-inner {
-    font-size: 1.5rem;
+    font-size: 1.8rem;
   }
 
-  .business-image-overlay h2 {
-    font-size: 24px;
-  }
 }

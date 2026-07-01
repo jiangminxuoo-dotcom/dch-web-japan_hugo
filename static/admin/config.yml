@@ -10,6 +10,9 @@ public_folder: "/uploads"
 
 publish_mode: simple
 
+site_url: http://localhost:1313
+display_url: http://localhost:1313
+
 collections:
   - name: "japan_pages"
     label: "Japan"

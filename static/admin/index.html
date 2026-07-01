@@ -7,5 +7,133 @@
   </head>
   <body>
     <script src="https://unpkg.com/decap-cms@3.14.1/dist/decap-cms.js"></script>
+    <script>
+      (function () {
+        const PREVIEW_ORIGIN = "http://localhost:1313";
+
+        const FILE_URL_MAP = {
+          "content/_index.md": "/",
+          "content/company/_index.md": "/company/",
+          "content/business/_index.md": "/business/",
+          "content/sitemap.md": "/sitemap/",
+          "content/en/_index.md": "/en/",
+          "content/en/company/_index.md": "/en/company/",
+          "content/en/business/_index.md": "/en/business/",
+          "content/en/sitemap.md": "/en/sitemap/",
+        };
+
+        const originalFetch = window.fetch.bind(window);
+
+        function normalizePath(path) {
+          if (!path) return "/";
+          if (path !== "/" && path.endsWith("/")) return path.slice(0, -1);
+          return path;
+        }
+
+        function buildPreviewUrl(filePath) {
+          const mappedPath = FILE_URL_MAP[filePath] || "/";
+          return PREVIEW_ORIGIN + mappedPath;
+        }
+
+        function getPreviewPayload(bodyText) {
+          try {
+            const body = JSON.parse(bodyText);
+            if (!body || body.action !== "getDeployPreview") return null;
+            return body;
+          } catch (error) {
+            return null;
+          }
+        }
+
+        function getFilePathFromPreviewRequest(body) {
+          const params = body && body.params;
+          if (!params) return null;
+
+          const collection = params.collection;
+          const slug = params.slug;
+
+          const collectionFileMap = {
+            japan_pages: {
+              home_ja: "content/_index.md",
+              company_ja: "content/company/_index.md",
+              business_ja: "content/business/_index.md",
+              sitemap_ja: "content/sitemap.md",
+            },
+            english_pages: {
+              home_en: "content/en/_index.md",
+              company_en: "content/en/company/_index.md",
+              business_en: "content/en/business/_index.md",
+              sitemap_en: "content/en/sitemap.md",
+            },
+          };
+
+          if (
+            collection &&
+            slug &&
+            collectionFileMap[collection] &&
+            collectionFileMap[collection][slug]
+          ) {
+            return collectionFileMap[collection][slug];
+          }
+
+          return null;
+        }
+
+        window.fetch = function (input, init) {
+          const requestUrl =
+            typeof input === "string" ? input : input && input.url ? input.url : "";
+
+          if (
+            requestUrl.includes("/api/v1") &&
+            init &&
+            typeof init.body === "string"
+          ) {
+            const previewBody = getPreviewPayload(init.body);
+            if (previewBody) {
+              const filePath = getFilePathFromPreviewRequest(previewBody);
+              const previewUrl = buildPreviewUrl(filePath);
+
+              return Promise.resolve(
+                new Response(JSON.stringify({ preview_url: previewUrl }), {
+                  status: 200,
+                  headers: { "Content-Type": "application/json" },
+                })
+              );
+            }
+          }
+
+          return originalFetch(input, init);
+        };
+
+        function rewritePreviewLinks() {
+          const selectors = [
+            'a[href^="http://localhost:1313"]',
+            'a[href^="http://127.0.0.1:1313"]',
+          ];
+
+          selectors.forEach(function (selector) {
+            document.querySelectorAll(selector).forEach(function (link) {
+              try {
+                const url = new URL(link.href);
+                link.href = PREVIEW_ORIGIN + normalizePath(url.pathname) + url.search + url.hash;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+              } catch (error) {}
+            });
+          });
+        }
+
+        const observer = new MutationObserver(function () {
+          rewritePreviewLinks();
+        });
+
+        observer.observe(document.body, {
+          childList: true,
+          subtree: true,
+        });
+
+        rewritePreviewLinks();
+      })();
+    </script>
   </body>
 </html>

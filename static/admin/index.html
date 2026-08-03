@@ -9,7 +9,7 @@
     <script src="https://unpkg.com/decap-cms@3.14.1/dist/decap-cms.js"></script>
     <script>
       (function () {
-        const PREVIEW_ORIGIN = "http://localhost:1313";
+        const PREVIEW_ORIGIN = "https://dchjp-dev.dchbi.app";
 
         const FILE_URL_MAP = {
           "content/_index.md": "/",
@@ -107,8 +107,8 @@
 
         function rewritePreviewLinks() {
           const selectors = [
-            'a[href^="http://localhost:1313"]',
-            'a[href^="http://127.0.0.1:1313"]',
+            'a[href^="https://dchjp-dev.dchbi.app"]',
+            'a[href^="http://dch-hugo-japan-dev.s3-website.ap-east-1.amazonaws.com"]',
           ];
 
           selectors.forEach(function (selector) {

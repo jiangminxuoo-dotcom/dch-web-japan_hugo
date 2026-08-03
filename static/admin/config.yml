@@ -2,16 +2,19 @@ local_backend:
   url: http://localhost:8081/api/v1
 
 backend:
-  name: test-repo
-  branch: main
+  name: azure
+  repo: dch-holdings/dch-hugo-cms/_git/dch-web-japan_hugo
+  tenant_id: 0c354a30-f421-4d42-bd98-0d86e396d207
+  app_id: 5fed6396-f444-4887-ad87-7f0863644e8c
+  branch: trunk
 
 media_folder: "static/uploads"
 public_folder: "/uploads"
 
 publish_mode: simple
 
-site_url: http://localhost:1313
-display_url: http://localhost:1313
+site_url: https://dchjp-dev.dchbi.app
+display_url: https://dchjp-dev.dchbi.app
 
 collections:
   - name: "japan_pages"
